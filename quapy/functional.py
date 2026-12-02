@@ -608,6 +608,137 @@ def uniform_prevalence_sampling(n_classes: int, size: int=1) -> np.ndarray:
 uniform_simplex_sampling = uniform_prevalence_sampling
 
 
+def uniform_shift_sampling(reference_prev: ArrayLike,
+                           shift: Callable[[np.ndarray], float],
+                           max_shift: float = 0.95,
+                           min_shift: float = 0.,
+                           size: int = 1,
+                           max_attempts: int = 1000,
+                           tol: float = 1e-9) -> np.ndarray:
+    """
+    Samples prevalence vectors so that the amount of shift with respect to a reference prevalence vector
+    (e.g., the training prevalence) is uniformly distributed, as opposed to :meth:`uniform_prevalence_sampling`,
+    in which the prevalence vectors themselves are uniformly distributed over the simplex (and the shift is not).
+
+    The sampling proceeds as follows. A target shift :math:`s` is drawn uniformly at random in the interval
+    :math:`[s_{max}\\cdot m_{min}, s_{max}\\cdot m_{max}]`, where :math:`s_{max}` is the largest shift attainable
+    in the simplex and :math:`m_{min}`, :math:`m_{max}` are `min_shift` and `max_shift`. A direction is then drawn by sampling a point :math:`v` uniformly at random
+    on the boundary of the simplex (i.e., a facet is chosen at random and a point is drawn uniformly within
+    it), and extending the ray that starts at the reference prevalence :math:`q` and passes through
+    :math:`v` up to the boundary of the simplex, at point :math:`v^*` (which coincides with :math:`v` whenever
+    :math:`q` lies in the interior of the simplex). If the shift at :math:`v^*` is smaller than :math:`s`,
+    the direction is rejected and a new one is drawn (the target shift is kept). Otherwise, the prevalence
+    vector :math:`p=q+t(v^*-q)` with shift exactly :math:`s` is found by bisection on :math:`t\in[0,1]`.
+    Since :math:`s` is drawn first and only the direction is subject to rejection, the shift of the returned
+    prevalence vectors is exactly uniform in :math:`[s_{max}\\cdot m_{min}, s_{max}\\cdot m_{max}]`, irrespective of
+    how the directions are proposed; the proposal only determines how the prevalence vectors are distributed among those that
+    display the same amount of shift. In the binary case, this amounts to choosing either side of :math:`q`
+    with equal probability whenever both sides can realize the target shift.
+
+    Directions are proposed uniformly on the boundary in the first attempts; if these get rejected
+    (which happens for large target shifts, that are attainable only along directions pointing towards
+    some vertex of the simplex), the proposal is progressively concentrated towards the vertices by sampling
+    :math:`v` within the facet from a Dirichlet distribution with decreasing concentration parameter. If no
+    direction has been accepted after `max_attempts` attempts, the direction is taken towards a vertex that
+    attains the target shift.
+
+    The largest attainable shift :math:`s_{max}` is computed as the maximum shift over the vertices of the simplex,
+    which is where the maximum of any convex shift measure (e.g., all the measures in :mod:`quapy.error`) is
+    attained. The shift measure is only required to be continuous, with :math:`\mathrm{shift}(q)=0`; it need
+    not be convex for the bisection to succeed, but in that case :math:`s_{max}` may be underestimated.
+
+    :param reference_prev: array-like of shape `(n_classes,)`, the prevalence vector with respect to which
+        the shift is measured (typically, the training prevalence)
+    :param shift: a callable that receives a prevalence vector `p` (np.ndarray of shape `(n_classes,)`)
+        and returns the amount of shift (a non-negative float) between `p` and the reference prevalence
+    :param max_shift: float in (0,1), the fraction of the largest attainable shift up to which the coverage
+        is uniform (default 0.95). The largest attainable shift is realized only by one vertex of the simplex
+        (i.e., by a prevalence vector in which one class takes all the mass), so that generating samples with
+        shift close to the maximum would amount to generating many degenerate samples. Values of `max_shift`
+        close to 1 also increase the number of rejected directions.
+    :param min_shift: float in [0,1), the fraction of the largest attainable shift from which the coverage
+        is uniform (default 0). Must be smaller than `max_shift`. Together with `max_shift`, this parameter
+        allows restricting the sampling to a band of shift values (e.g., low, mid, or high shift).
+    :param size: number of prevalence vectors to return
+    :param max_attempts: maximum number of directions to propose for a given target shift before falling back
+        to a direction towards a vertex
+    :param tol: tolerance of the bisection on the shift value
+    :return: `np.ndarray` of shape `(size, n_classes,)` if `size>1`, or of shape `(n_classes,)` otherwise
+    """
+    q = np.asarray(reference_prev, dtype=float)
+    assert q.ndim == 1 and np.isclose(q.sum(), 1) and np.all(q >= 0), \
+        f'the reference prevalence {q} is not a valid prevalence vector'
+    assert 0 < max_shift < 1, 'max_shift must be in the open interval (0,1)'
+    assert 0 <= min_shift < max_shift, 'min_shift must be in [0, max_shift)'
+    n_classes = len(q)
+
+    vertices = np.eye(n_classes)
+    vertex_shift = np.asarray([shift(v) for v in vertices], dtype=float)
+    s_max = vertex_shift.max()
+    assert s_max > 0, 'the shift measure is zero at every vertex of the simplex'
+    s_low, s_high = min_shift * s_max, max_shift * s_max
+
+    def to_boundary(v):
+        # extends the ray from q through v up to the boundary of the simplex
+        u = v - q
+        neg = u < -1e-12
+        if not np.any(neg):
+            return None  # v == q (zero direction)
+        t_max = np.min(q[neg] / -u[neg])
+        return np.clip(q + t_max * u, 0, 1)
+
+    def bisect(v_star, s):
+        lo, hi = 0., 1.
+        u = v_star - q
+        for _ in range(100):
+            mid = 0.5 * (lo + hi)
+            if shift(q + mid * u) < s:
+                lo = mid
+            else:
+                hi = mid
+            if hi - lo < tol:
+                break
+        return np.clip(q + hi * u, 0, 1)
+
+    def propose_boundary_point(alpha):
+        # draws a point on a random facet of the simplex: uniformly if alpha==1, or concentrated towards the
+        # vertices of the facet if alpha<1
+        facet = np.random.randint(n_classes)
+        if alpha == 1:
+            w = uniform_prevalence_sampling(n_classes - 1, size=1)
+        else:
+            w = np.random.dirichlet(np.full(n_classes - 1, alpha))
+        return np.insert(np.ravel(w), facet, 0.)
+
+    # Dirichlet concentration schedule for the direction proposals: uniform (alpha=1) for the first attempts,
+    # then progressively concentrated towards the vertices
+    n_uniform_attempts = 10
+    alpha_min = 1e-3
+
+    prevs = np.empty((size, n_classes))
+    for i in range(size):
+        s = np.random.uniform(s_low, s_high)
+        v_star = None
+        for attempt in range(max_attempts):
+            if attempt < n_uniform_attempts:
+                v = propose_boundary_point(alpha=1)
+            else:
+                v = propose_boundary_point(alpha=max(alpha_min, 0.7 ** (attempt - n_uniform_attempts)))
+            candidate = to_boundary(v)
+            if candidate is not None and shift(candidate) >= s:
+                v_star = candidate
+                break
+        if v_star is None:
+            # fall back to a vertex that attains the target shift (the argmax vertex always does, since s < s_max)
+            feasible = np.flatnonzero(vertex_shift >= s)
+            v_star = vertices[np.random.choice(feasible)]
+        prevs[i] = bisect(v_star, s)
+
+    if size == 1:
+        prevs = prevs.flatten()
+    return prevs
+
+
 # ------------------------------------------------------------------------------------------
 # Adjustment
 # ------------------------------------------------------------------------------------------

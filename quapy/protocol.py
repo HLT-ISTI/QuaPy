@@ -481,6 +481,118 @@ class DirichletProtocol(OnLabelledCollectionProtocol):
         return self.repeats
 
 
+class UniformShiftProtocol(OnLabelledCollectionProtocol):
+    """
+    A protocol that generates samples whose amount of prior probability shift with respect to a reference
+    prevalence vector (typically, the training prevalence) is uniformly distributed. This is in contrast
+    with :class:`UPP`, which generates samples whose prevalence vectors are uniformly distributed over the
+    simplex: under :class:`UPP`, the distribution of the shift is highly skewed towards low values, since
+    the fraction of the simplex that lies at a given shift from the reference prevalence shrinks as the shift
+    grows (very rapidly so when the number of classes is large). This protocol is thus convenient when the
+    results are to be analyzed as a function of the amount of shift (see, e.g.,
+    :meth:`quapy.plot.error_by_drift`), since every level of shift is backed by (in expectation) the
+    same number of samples.
+
+    The amount of shift between a prevalence vector :math:`p` and the reference prevalence :math:`q` is
+    computed as `shift(p, q)`, where `shift` is any of the (single-sample) error measures in
+    :mod:`quapy.error` or a user-defined callable; this is the same convention adopted in
+    :meth:`quapy.plot.error_by_drift`. See :meth:`quapy.functional.uniform_shift_sampling` for details
+    on how the prevalence vectors are drawn.
+
+    The largest attainable shift is realized only by one vertex of the simplex (i.e., when one class takes
+    all the mass), and shift values close to it can only be realized by (nearly) degenerate prevalence
+    vectors. The parameter `max_shift` limits the range of shift that is covered uniformly to a fraction
+    of the largest attainable one. Similarly, `min_shift` can be used to exclude the lowest shift values,
+    so that, e.g., a low-shift, a mid-shift, and a high-shift protocol can be defined by means of
+    `(min_shift, max_shift)` set to `(0, 0.33)`, `(0.33, 0.66)`, and `(0.66, 0.95)`, respectively.
+
+    :param data: a `LabelledCollection` from which the samples will be drawn
+    :param reference_prev: array-like of shape `(n_classes,)`, the prevalence vector with respect to which
+        the shift is measured (typically, the training prevalence). The order of the classes is assumed to
+        be the same as in `data.classes_`.
+    :param shift: a string with the name of a single-sample error measure from :mod:`quapy.error` (e.g.,
+        "ae" (default), "rae", "kld", "nkld", "se", "nmd") or a callable `shift(p, q)` that receives two
+        prevalence vectors (np.ndarray of shape `(n_classes,)`), the sample prevalence `p` and the reference
+        prevalence `q`, and returns a non-negative float which is zero if and only if `p == q`. Error measures
+        that require smoothing (e.g., "rae", "kld") are smoothed using `eps=1/(2*sample_size)`.
+    :param max_shift: float in (0,1), the fraction of the largest attainable shift up to which the coverage
+        is uniform (default 0.95)
+    :param min_shift: float in [0,1), the fraction of the largest attainable shift from which the coverage
+        is uniform (default 0); must be smaller than `max_shift`
+    :param sample_size: integer, the number of instances in each sample; if None (default) then it is taken from
+        qp.environ["SAMPLE_SIZE"]. If this is not set, a ValueError exception is raised.
+    :param repeats: the number of samples to generate. Default is 100.
+    :param random_state: allows replicating samples across runs (default 0, meaning that the sequence of samples
+        will be the same every time the protocol is called)
+    :param return_type: set to "sample_prev" (default) to get the pairs of (sample, prevalence) at each iteration, or
+        to "labelled_collection" to get instead instances of LabelledCollection
+    """
+
+    def __init__(self, data: LabelledCollection, reference_prev, shift='ae', max_shift=0.95, min_shift=0.,
+                 sample_size=None, repeats=100, random_state=0, return_type='sample_prev'):
+        super(UniformShiftProtocol, self).__init__(random_state)
+        self.data = data
+        self.sample_size = qp._get_sample_size(sample_size)
+        self.repeats = repeats
+        self.random_state = random_state
+        self.collator = OnLabelledCollectionProtocol.get_collator(return_type)
+
+        self.reference_prev = np.asarray(reference_prev, dtype=float)
+        assert self.reference_prev.shape == (data.n_classes,), \
+            f'reference_prev has shape {self.reference_prev.shape}, expected ({data.n_classes},)'
+        assert 0 < max_shift < 1, 'max_shift must be in the open interval (0,1)'
+        assert 0 <= min_shift < max_shift, 'min_shift must be in [0, max_shift)'
+        self.max_shift = max_shift
+        self.min_shift = min_shift
+
+        if isinstance(shift, str):
+            valid_names = (qp.error.QUANTIFICATION_ERROR_SINGLE_NAMES - {'sre'}) | {'nmd', 'md'}
+            assert shift in valid_names, \
+                f'unknown shift measure {shift}; valid ones are {sorted(valid_names)} or a callable shift(p, q)'
+            measure = getattr(qp.error, shift)
+            if shift in qp.error.QUANTIFICATION_ERROR_SMOOTH_NAMES:
+                eps = 1. / (2. * self.sample_size)
+                self.shift = lambda p, q: measure(p, q, eps=eps)
+            else:
+                self.shift = measure
+        else:
+            assert callable(shift), 'shift must be either a string or a callable shift(p, q)'
+            self.shift = shift
+
+    def sample_prevalences(self):
+        """
+        Draws the prevalence vectors of the samples (see :meth:`quapy.functional.uniform_shift_sampling`).
+        Note that this function relies on numpy's random state; use :meth:`quapy.util.temp_seed` to replicate
+        the prevalence vectors generated by the protocol.
+
+        :return: np.ndarray of shape `(repeats, n_classes)` with the prevalence vectors
+        """
+        q = self.reference_prev
+        prevs = F.uniform_shift_sampling(q, shift=lambda p: self.shift(p, q), max_shift=self.max_shift,
+                                         min_shift=self.min_shift, size=self.repeats)
+        return prevs.reshape(self.repeats, -1)
+
+    def samples_parameters(self):
+        """
+        Return all the necessary parameters to replicate the samples as according to the protocol.
+
+        :return: a list of indexes that realize the sampling
+        """
+        indexes = []
+        for prevs in self.sample_prevalences():
+            index = self.data.sampling_index(self.sample_size, *prevs)
+            indexes.append(index)
+        return indexes
+
+    def total(self):
+        """
+        Returns the number of samples that will be generated (equals to "repeats")
+
+        :return: int
+        """
+        return self.repeats
+
+
 class DomainMixer(AbstractStochasticSeededProtocol):
     """
     Generates mixtures of two domains (A and B) at controlled rates, but preserving the original class prevalence.
