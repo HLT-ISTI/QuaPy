@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>7. Protocols &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation</title>
+    <title>7. Protocols &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation</title>
   
   
   
@@ -26,23 +26,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9f2a2228" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a47416a6"></script>
+    <script src="../_static/documentation_options.js?v=6ffd866b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'manuals/protocols';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -50,6 +50,7 @@
     <link rel="next" title="quapy package" href="../quapy.html" />
     <link rel="prev" title="6. Plotting" href="plotting.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -99,7 +100,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -123,8 +124,8 @@
       
     
     
-    <img src="../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
-    <img src="../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
+    <img src="../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
+    <img src="../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
   
   
 </a></div>
@@ -182,14 +183,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -224,7 +225,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -238,7 +239,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -288,14 +289,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -376,7 +377,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -597,8 +598,59 @@ array of shape <code class="docutils literal notranslate"><span class="pre">(n_c
 broadcasts this value for all classes. Conversely, a different value can be
 specified for each class.</p>
 </section>
+<section id="uniform-shift-protocol">
+<h2><span class="section-number">7.5. </span>Uniform-Shift Protocol<a class="headerlink" href="#uniform-shift-protocol" title="Link to this heading">#</a></h2>
+<p>The samples generated by UPP are uniformly distributed over the simplex, but the
+<em>amount of shift</em> they display with respect to the training prevalence is not:
+the fraction of the simplex that lies at a given distance from the training
+prevalence shrinks as the distance grows, and does so very rapidly when the number
+of classes is large. As a consequence, when the results are analyzed as a function
+of the amount of shift (see, e.g., the <a class="reference internal" href="plotting.html"><span class="std std-doc">error-by-shift plots</span></a>), the
+low-shift region is backed by many samples while the high-shift region is backed by
+very few.</p>
+<p>The :class:<code class="docutils literal notranslate"><span class="pre">UniformShiftProtocol</span></code> generates samples whose amount of shift with respect
+to a reference prevalence vector (typically, the training prevalence) is uniformly
+distributed, so that every level of shift is backed by (in expectation) the same number
+of samples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">protocol</span> <span class="o">=</span> <span class="n">qp</span><span class="o">.</span><span class="n">protocol</span><span class="o">.</span><span class="n">UniformShiftProtocol</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">reference_prev</span><span class="o">=</span><span class="n">train</span><span class="o">.</span><span class="n">prevalence</span><span class="p">(),</span> <span class="n">shift</span><span class="o">=</span><span class="s1">'ae'</span><span class="p">,</span> <span class="n">repeats</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The amount of shift is measured by the <code class="docutils literal notranslate"><span class="pre">shift</span></code> argument, which can be the name of any
+single-sample quantification error in <code class="docutils literal notranslate"><span class="pre">qp.error</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">'ae'</span></code>, <code class="docutils literal notranslate"><span class="pre">'rae'</span></code>, <code class="docutils literal notranslate"><span class="pre">'kld'</span></code>, <code class="docutils literal notranslate"><span class="pre">'nmd'</span></code>)
+or a user-defined callable <code class="docutils literal notranslate"><span class="pre">shift(p,</span> <span class="pre">q)</span></code> returning the amount of shift between the
+sample prevalence <code class="docutils literal notranslate"><span class="pre">p</span></code> and the reference prevalence <code class="docutils literal notranslate"><span class="pre">q</span></code>.</p>
+<p>Each sample is generated by first drawing the target amount of shift uniformly at random,
+and then drawing a random direction from the reference prevalence (towards a point drawn
+uniformly at random on the boundary of the simplex) along which the target shift is attainable; the prevalence vector with the target shift along that direction is
+found by bisection. The largest attainable shift is realized only by one vertex of the
+simplex (i.e., when one class takes all the mass), and shift values close to it can only be
+realized by nearly degenerate prevalence vectors; the parameter <code class="docutils literal notranslate"><span class="pre">max_shift</span></code> (default 0.95)
+limits the range of shift that is covered uniformly to a fraction of the largest attainable
+one. Analogously, the parameter <code class="docutils literal notranslate"><span class="pre">min_shift</span></code> (default 0) excludes the lowest shift values, so that
+the sampling can be restricted to a band of shift values. For example, a low-shift, a mid-shift,
+and a high-shift protocol can be defined as:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">low_shift</span>  <span class="o">=</span> <span class="n">qp</span><span class="o">.</span><span class="n">protocol</span><span class="o">.</span><span class="n">UniformShiftProtocol</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">reference_prev</span><span class="o">=</span><span class="n">train</span><span class="o">.</span><span class="n">prevalence</span><span class="p">(),</span> <span class="n">min_shift</span><span class="o">=</span><span class="mf">0.00</span><span class="p">,</span> <span class="n">max_shift</span><span class="o">=</span><span class="mf">0.33</span><span class="p">)</span>
+<span class="n">mid_shift</span>  <span class="o">=</span> <span class="n">qp</span><span class="o">.</span><span class="n">protocol</span><span class="o">.</span><span class="n">UniformShiftProtocol</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">reference_prev</span><span class="o">=</span><span class="n">train</span><span class="o">.</span><span class="n">prevalence</span><span class="p">(),</span> <span class="n">min_shift</span><span class="o">=</span><span class="mf">0.33</span><span class="p">,</span> <span class="n">max_shift</span><span class="o">=</span><span class="mf">0.66</span><span class="p">)</span>
+<span class="n">high_shift</span> <span class="o">=</span> <span class="n">qp</span><span class="o">.</span><span class="n">protocol</span><span class="o">.</span><span class="n">UniformShiftProtocol</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">reference_prev</span><span class="o">=</span><span class="n">train</span><span class="o">.</span><span class="n">prevalence</span><span class="p">(),</span> <span class="n">min_shift</span><span class="o">=</span><span class="mf">0.66</span><span class="p">,</span> <span class="n">max_shift</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The next plot shows these three bands (using absolute error as the shift measure). Each band
+is a ring around the training prevalence, bounded by the level sets of the shift measure:</p>
+<p><img alt="Uniform-shift bands" src="../_images/uniform-shift-bands.png" /></p>
+<p>Note that the high-shift band only reaches the vertices of the two classes with the lowest
+training prevalence: the class with the highest training prevalence is already close to its
+vertex, so no large shift towards it is attainable, and that vertex stays empty.</p>
+<p>The following plot shows the protocol with the default parameters:</p>
+<p><img alt="Uniform-shift protocol" src="../_images/uniform-shift.png" /></p>
+<p>Compared to UPP, the samples are evenly spread along the shift axis. Since the
+region of the simplex that lies at a given amount of shift from the training prevalence
+is small for low shifts (close to the training prevalence) and for high shifts (close to
+the vertices, and in particular to the one of the class with the lowest training prevalence,
+which attains the largest shift), the density of samples is high in those regions and
+lower in between.</p>
+</section>
 <section id="other-protocols">
-<h2><span class="section-number">7.5. </span>Other protocols<a class="headerlink" href="#other-protocols" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.6. </span>Other protocols<a class="headerlink" href="#other-protocols" title="Link to this heading">#</a></h2>
 <p>Other protocols exist in QuaPy and will be added to the <code class="docutils literal notranslate"><span class="pre">qp.protocol.py</span></code> module.</p>
 </section>
 </section>
@@ -638,7 +690,7 @@ specified for each class.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -654,7 +706,8 @@ specified for each class.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upp-sampling-from-the-unit-simplex-the-uniform-prevalence-protocol">7.2. UPP: Sampling from the unit-simplex, the Uniform-Prevalence Protocol</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#npp-natural-prevalence-protocol">7.3. NPP: Natural-Prevalence Protocol</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dirichlet-protocol">7.4. Dirichlet Protocol</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-protocols">7.5. Other protocols</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-shift-protocol">7.5. Uniform-Shift Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-protocols">7.6. Other protocols</a></li>
 </ul>
   </nav></div>
 
@@ -680,8 +733,8 @@ specified for each class.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -714,7 +767,7 @@ specified for each class.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

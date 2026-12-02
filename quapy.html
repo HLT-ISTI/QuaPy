@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>quapy package &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation</title>
+    <title>quapy package &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation</title>
   
   
   
@@ -26,23 +26,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=9f2a2228" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=a47416a6"></script>
+    <script src="_static/documentation_options.js?v=6ffd866b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'quapy';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -51,6 +51,7 @@
     <link rel="next" title="quapy.classification package" href="quapy.classification.html" />
     <link rel="prev" title="7. Protocols" href="manuals/protocols.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -100,7 +101,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -124,8 +125,8 @@
       
     
     
-    <img src="_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
-    <img src="_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
+    <img src="_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
+    <img src="_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
   
   
 </a></div>
@@ -183,14 +184,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -225,7 +226,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -239,7 +240,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -289,14 +290,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -373,7 +374,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">quapy package</span></li>
@@ -561,6 +562,7 @@
 <li class="toctree-l3"><a class="reference internal" href="quapy.data.html#quapy.data.datasets.fetch_lequa2022"><code class="docutils literal notranslate"><span class="pre">fetch_lequa2022()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="quapy.data.html#quapy.data.datasets.fetch_lequa2024"><code class="docutils literal notranslate"><span class="pre">fetch_lequa2024()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="quapy.data.html#quapy.data.datasets.fetch_reviews"><code class="docutils literal notranslate"><span class="pre">fetch_reviews()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="quapy.data.html#quapy.data.datasets.fetch_text_embeddings"><code class="docutils literal notranslate"><span class="pre">fetch_text_embeddings()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="quapy.data.html#quapy.data.datasets.fetch_twitter"><code class="docutils literal notranslate"><span class="pre">fetch_twitter()</span></code></a></li>
 </ul>
 </li>
@@ -873,6 +875,11 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="quapy.method.html#module-quapy.method.non_aggregative">quapy.method.non_aggregative module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quapy.method.html#quapy.method.non_aggregative.DFMrff"><code class="docutils literal notranslate"><span class="pre">DFMrff</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="quapy.method.html#quapy.method.non_aggregative.DFMrff.fit"><code class="docutils literal notranslate"><span class="pre">DFMrff.fit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="quapy.method.html#quapy.method.non_aggregative.DFMrff.predict"><code class="docutils literal notranslate"><span class="pre">DFMrff.predict()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="quapy.method.html#quapy.method.non_aggregative.DMx"><code class="docutils literal notranslate"><span class="pre">DMx</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="quapy.method.html#quapy.method.non_aggregative.DMx.HDx"><code class="docutils literal notranslate"><span class="pre">DMx.HDx()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="quapy.method.html#quapy.method.non_aggregative.DMx.fit"><code class="docutils literal notranslate"><span class="pre">DMx.fit()</span></code></a></li>
@@ -2744,6 +2751,63 @@ for sampling uniformly at random from the unit simplex. This implementation is a
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="quapy.functional.uniform_shift_sampling">
+<span class="sig-prename descclassname"><span class="pre">quapy.functional.</span></span><span class="sig-name descname"><span class="pre">uniform_shift_sampling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference_prev</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_Buffer</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_SupportsArray</span><span class="p"><span class="pre">[</span></span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NestedSequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_SupportsArray</span><span class="p"><span class="pre">[</span></span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">complex</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NestedSequence</span><span class="p"><span class="pre">[</span></span><span class="pre">complex</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_shift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_shift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_attempts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-09</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/quapy/functional.html#uniform_shift_sampling"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#quapy.functional.uniform_shift_sampling" title="Link to this definition">#</a></dt>
+<dd><p>Samples prevalence vectors so that the amount of shift with respect to a reference prevalence vector
+(e.g., the training prevalence) is uniformly distributed, as opposed to <a class="reference internal" href="#quapy.functional.uniform_prevalence_sampling" title="quapy.functional.uniform_prevalence_sampling"><code class="xref py py-meth docutils literal notranslate"><span class="pre">uniform_prevalence_sampling()</span></code></a>,
+in which the prevalence vectors themselves are uniformly distributed over the simplex (and the shift is not).</p>
+<p>The sampling proceeds as follows. A target shift <span class="math notranslate nohighlight">\(s\)</span> is drawn uniformly at random in the interval
+<span class="math notranslate nohighlight">\([s_{max}\cdot m_{min}, s_{max}\cdot m_{max}]\)</span>, where <span class="math notranslate nohighlight">\(s_{max}\)</span> is the largest shift attainable
+in the simplex and <span class="math notranslate nohighlight">\(m_{min}\)</span>, <span class="math notranslate nohighlight">\(m_{max}\)</span> are <cite>min_shift</cite> and <cite>max_shift</cite>. A direction is then drawn by sampling a point <span class="math notranslate nohighlight">\(v\)</span> uniformly at random
+on the boundary of the simplex (i.e., a facet is chosen at random and a point is drawn uniformly within
+it), and extending the ray that starts at the reference prevalence <span class="math notranslate nohighlight">\(q\)</span> and passes through
+<span class="math notranslate nohighlight">\(v\)</span> up to the boundary of the simplex, at point <span class="math notranslate nohighlight">\(v^*\)</span> (which coincides with <span class="math notranslate nohighlight">\(v\)</span> whenever
+<span class="math notranslate nohighlight">\(q\)</span> lies in the interior of the simplex). If the shift at <span class="math notranslate nohighlight">\(v^*\)</span> is smaller than <span class="math notranslate nohighlight">\(s\)</span>,
+the direction is rejected and a new one is drawn (the target shift is kept). Otherwise, the prevalence
+vector <span class="math notranslate nohighlight">\(p=q+t(v^*-q)\)</span> with shift exactly <span class="math notranslate nohighlight">\(s\)</span> is found by bisection on <span class="math notranslate nohighlight">\(t\in[0,1]\)</span>.
+Since <span class="math notranslate nohighlight">\(s\)</span> is drawn first and only the direction is subject to rejection, the shift of the returned
+prevalence vectors is exactly uniform in <span class="math notranslate nohighlight">\([s_{max}\cdot m_{min}, s_{max}\cdot m_{max}]\)</span>, irrespective of
+how the directions are proposed; the proposal only determines how the prevalence vectors are distributed among those that
+display the same amount of shift. In the binary case, this amounts to choosing either side of <span class="math notranslate nohighlight">\(q\)</span>
+with equal probability whenever both sides can realize the target shift.</p>
+<p>Directions are proposed uniformly on the boundary in the first attempts; if these get rejected
+(which happens for large target shifts, that are attainable only along directions pointing towards
+some vertex of the simplex), the proposal is progressively concentrated towards the vertices by sampling
+<span class="math notranslate nohighlight">\(v\)</span> within the facet from a Dirichlet distribution with decreasing concentration parameter. If no
+direction has been accepted after <cite>max_attempts</cite> attempts, the direction is taken towards a vertex that
+attains the target shift.</p>
+<p>The largest attainable shift <span class="math notranslate nohighlight">\(s_{max}\)</span> is computed as the maximum shift over the vertices of the simplex,
+which is where the maximum of any convex shift measure (e.g., all the measures in <a class="reference internal" href="#module-quapy.error" title="quapy.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quapy.error</span></code></a>) is
+attained. The shift measure is only required to be continuous, with <span class="math notranslate nohighlight">\(\mathrm{shift}(q)=0\)</span>; it need
+not be convex for the bisection to succeed, but in that case <span class="math notranslate nohighlight">\(s_{max}\)</span> may be underestimated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>reference_prev</strong> – array-like of shape <cite>(n_classes,)</cite>, the prevalence vector with respect to which
+the shift is measured (typically, the training prevalence)</p></li>
+<li><p><strong>shift</strong> – a callable that receives a prevalence vector <cite>p</cite> (np.ndarray of shape <cite>(n_classes,)</cite>)
+and returns the amount of shift (a non-negative float) between <cite>p</cite> and the reference prevalence</p></li>
+<li><p><strong>max_shift</strong> – float in (0,1), the fraction of the largest attainable shift up to which the coverage
+is uniform (default 0.95). The largest attainable shift is realized only by one vertex of the simplex
+(i.e., by a prevalence vector in which one class takes all the mass), so that generating samples with
+shift close to the maximum would amount to generating many degenerate samples. Values of <cite>max_shift</cite>
+close to 1 also increase the number of rejected directions.</p></li>
+<li><p><strong>min_shift</strong> – float in [0,1), the fraction of the largest attainable shift from which the coverage
+is uniform (default 0). Must be smaller than <cite>max_shift</cite>. Together with <cite>max_shift</cite>, this parameter
+allows restricting the sampling to a band of shift values (e.g., low, mid, or high shift).</p></li>
+<li><p><strong>size</strong> – number of prevalence vectors to return</p></li>
+<li><p><strong>max_attempts</strong> – maximum number of directions to propose for a given target shift before falling back
+to a direction towards a vertex</p></li>
+<li><p><strong>tol</strong> – tolerance of the bisection on the shift value</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><cite>np.ndarray</cite> of shape <cite>(size, n_classes,)</cite> if <cite>size&gt;1</cite>, or of shape <cite>(n_classes,)</cite> otherwise</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="quapy.functional.uniform_simplex_sampling">
 <span class="sig-prename descclassname"><span class="pre">quapy.functional.</span></span><span class="sig-name descname"><span class="pre">uniform_simplex_sampling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quapy.functional.uniform_simplex_sampling" title="Link to this definition">#</a></dt>
 <dd><p>Implements the <a class="reference external" href="http://www.cs.cmu.edu/~nasmith/papers/smith+tromble.tr04.pdf">Kraemer algorithm</a>
@@ -3720,6 +3784,93 @@ to “labelled_collection” to get instead instances of LabelledCollection</p><
 <dd><p>alias of <a class="reference internal" href="#quapy.protocol.UPP" title="quapy.protocol.UPP"><code class="xref py py-class docutils literal notranslate"><span class="pre">UPP</span></code></a></p>
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="quapy.protocol.UniformShiftProtocol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quapy.protocol.</span></span><span class="sig-name descname"><span class="pre">UniformShiftProtocol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="quapy.data.html#quapy.data.base.LabelledCollection" title="quapy.data.base.LabelledCollection"><span class="pre">LabelledCollection</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference_prev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ae'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repeats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sample_prev'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/quapy/protocol.html#UniformShiftProtocol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#quapy.protocol.UniformShiftProtocol" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#quapy.protocol.OnLabelledCollectionProtocol" title="quapy.protocol.OnLabelledCollectionProtocol"><code class="xref py py-class docutils literal notranslate"><span class="pre">OnLabelledCollectionProtocol</span></code></a></p>
+<p>A protocol that generates samples whose amount of prior probability shift with respect to a reference
+prevalence vector (typically, the training prevalence) is uniformly distributed. This is in contrast
+with <a class="reference internal" href="#quapy.protocol.UPP" title="quapy.protocol.UPP"><code class="xref py py-class docutils literal notranslate"><span class="pre">UPP</span></code></a>, which generates samples whose prevalence vectors are uniformly distributed over the
+simplex: under <a class="reference internal" href="#quapy.protocol.UPP" title="quapy.protocol.UPP"><code class="xref py py-class docutils literal notranslate"><span class="pre">UPP</span></code></a>, the distribution of the shift is highly skewed towards low values, since
+the fraction of the simplex that lies at a given shift from the reference prevalence shrinks as the shift
+grows (very rapidly so when the number of classes is large). This protocol is thus convenient when the
+results are to be analyzed as a function of the amount of shift (see, e.g.,
+<a class="reference internal" href="#quapy.plot.error_by_drift" title="quapy.plot.error_by_drift"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quapy.plot.error_by_drift()</span></code></a>), since every level of shift is backed by (in expectation) the
+same number of samples.</p>
+<p>The amount of shift between a prevalence vector <span class="math notranslate nohighlight">\(p\)</span> and the reference prevalence <span class="math notranslate nohighlight">\(q\)</span> is
+computed as <cite>shift(p, q)</cite>, where <cite>shift</cite> is any of the (single-sample) error measures in
+<a class="reference internal" href="#module-quapy.error" title="quapy.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quapy.error</span></code></a> or a user-defined callable; this is the same convention adopted in
+<a class="reference internal" href="#quapy.plot.error_by_drift" title="quapy.plot.error_by_drift"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quapy.plot.error_by_drift()</span></code></a>. See <a class="reference internal" href="#quapy.functional.uniform_shift_sampling" title="quapy.functional.uniform_shift_sampling"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quapy.functional.uniform_shift_sampling()</span></code></a> for details
+on how the prevalence vectors are drawn.</p>
+<p>The largest attainable shift is realized only by one vertex of the simplex (i.e., when one class takes
+all the mass), and shift values close to it can only be realized by (nearly) degenerate prevalence
+vectors. The parameter <cite>max_shift</cite> limits the range of shift that is covered uniformly to a fraction
+of the largest attainable one. Similarly, <cite>min_shift</cite> can be used to exclude the lowest shift values,
+so that, e.g., a low-shift, a mid-shift, and a high-shift protocol can be defined by means of
+<cite>(min_shift, max_shift)</cite> set to <cite>(0, 0.33)</cite>, <cite>(0.33, 0.66)</cite>, and <cite>(0.66, 0.95)</cite>, respectively.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – a <cite>LabelledCollection</cite> from which the samples will be drawn</p></li>
+<li><p><strong>reference_prev</strong> – array-like of shape <cite>(n_classes,)</cite>, the prevalence vector with respect to which
+the shift is measured (typically, the training prevalence). The order of the classes is assumed to
+be the same as in <cite>data.classes_</cite>.</p></li>
+<li><p><strong>shift</strong> – a string with the name of a single-sample error measure from <a class="reference internal" href="#module-quapy.error" title="quapy.error"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quapy.error</span></code></a> (e.g.,
+“ae” (default), “rae”, “kld”, “nkld”, “se”, “nmd”) or a callable <cite>shift(p, q)</cite> that receives two
+prevalence vectors (np.ndarray of shape <cite>(n_classes,)</cite>), the sample prevalence <cite>p</cite> and the reference
+prevalence <cite>q</cite>, and returns a non-negative float which is zero if and only if <cite>p == q</cite>. Error measures
+that require smoothing (e.g., “rae”, “kld”) are smoothed using <cite>eps=1/(2*sample_size)</cite>.</p></li>
+<li><p><strong>max_shift</strong> – float in (0,1), the fraction of the largest attainable shift up to which the coverage
+is uniform (default 0.95)</p></li>
+<li><p><strong>min_shift</strong> – float in [0,1), the fraction of the largest attainable shift from which the coverage
+is uniform (default 0); must be smaller than <cite>max_shift</cite></p></li>
+<li><p><strong>sample_size</strong> – integer, the number of instances in each sample; if None (default) then it is taken from
+qp.environ[“SAMPLE_SIZE”]. If this is not set, a ValueError exception is raised.</p></li>
+<li><p><strong>repeats</strong> – the number of samples to generate. Default is 100.</p></li>
+<li><p><strong>random_state</strong> – allows replicating samples across runs (default 0, meaning that the sequence of samples
+will be the same every time the protocol is called)</p></li>
+<li><p><strong>return_type</strong> – set to “sample_prev” (default) to get the pairs of (sample, prevalence) at each iteration, or
+to “labelled_collection” to get instead instances of LabelledCollection</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="quapy.protocol.UniformShiftProtocol.sample_prevalences">
+<span class="sig-name descname"><span class="pre">sample_prevalences</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/quapy/protocol.html#UniformShiftProtocol.sample_prevalences"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#quapy.protocol.UniformShiftProtocol.sample_prevalences" title="Link to this definition">#</a></dt>
+<dd><p>Draws the prevalence vectors of the samples (see <a class="reference internal" href="#quapy.functional.uniform_shift_sampling" title="quapy.functional.uniform_shift_sampling"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quapy.functional.uniform_shift_sampling()</span></code></a>).
+Note that this function relies on numpy’s random state; use <a class="reference internal" href="#quapy.util.temp_seed" title="quapy.util.temp_seed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">quapy.util.temp_seed()</span></code></a> to replicate
+the prevalence vectors generated by the protocol.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray of shape <cite>(repeats, n_classes)</cite> with the prevalence vectors</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quapy.protocol.UniformShiftProtocol.samples_parameters">
+<span class="sig-name descname"><span class="pre">samples_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/quapy/protocol.html#UniformShiftProtocol.samples_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#quapy.protocol.UniformShiftProtocol.samples_parameters" title="Link to this definition">#</a></dt>
+<dd><p>Return all the necessary parameters to replicate the samples as according to the protocol.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a list of indexes that realize the sampling</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quapy.protocol.UniformShiftProtocol.total">
+<span class="sig-name descname"><span class="pre">total</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/quapy/protocol.html#UniformShiftProtocol.total"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#quapy.protocol.UniformShiftProtocol.total" title="Link to this definition">#</a></dt>
+<dd><p>Returns the number of samples that will be generated (equals to “repeats”)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 <section id="module-quapy.util">
 <span id="quapy-util-module"></span><h2>quapy.util module<a class="headerlink" href="#module-quapy.util" title="Link to this heading">#</a></h2>
@@ -4019,7 +4170,7 @@ this function is invoked, it loads the pickled resource. Example:</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -4130,6 +4281,7 @@ this function is invoked, it loads the pickled resource. Example:</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.functional.ternary_search"><code class="docutils literal notranslate"><span class="pre">ternary_search()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.functional.uniform_prevalence"><code class="docutils literal notranslate"><span class="pre">uniform_prevalence()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.functional.uniform_prevalence_sampling"><code class="docutils literal notranslate"><span class="pre">uniform_prevalence_sampling()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.functional.uniform_shift_sampling"><code class="docutils literal notranslate"><span class="pre">uniform_shift_sampling()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.functional.uniform_simplex_sampling"><code class="docutils literal notranslate"><span class="pre">uniform_simplex_sampling()</span></code></a></li>
 </ul>
 </li>
@@ -4227,6 +4379,12 @@ this function is invoked, it loads the pickled resource. Example:</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.protocol.UniformPrevalenceProtocol"><code class="docutils literal notranslate"><span class="pre">UniformPrevalenceProtocol</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.protocol.UniformShiftProtocol"><code class="docutils literal notranslate"><span class="pre">UniformShiftProtocol</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.protocol.UniformShiftProtocol.sample_prevalences"><code class="docutils literal notranslate"><span class="pre">UniformShiftProtocol.sample_prevalences()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.protocol.UniformShiftProtocol.samples_parameters"><code class="docutils literal notranslate"><span class="pre">UniformShiftProtocol.samples_parameters()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#quapy.protocol.UniformShiftProtocol.total"><code class="docutils literal notranslate"><span class="pre">UniformShiftProtocol.total()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-quapy.util">quapy.util module</a><ul class="nav section-nav flex-column">
@@ -4272,8 +4430,8 @@ this function is invoked, it loads the pickled resource. Example:</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -4306,7 +4464,7 @@ this function is invoked, it loads the pickled resource. Example:</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

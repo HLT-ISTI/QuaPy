@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>4. Quantification Methods &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation</title>
+    <title>4. Quantification Methods &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation</title>
   
   
   
@@ -26,23 +26,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9f2a2228" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a47416a6"></script>
+    <script src="../_static/documentation_options.js?v=6ffd866b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'manuals/methods';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -50,6 +50,7 @@
     <link rel="next" title="5. Model Selection" href="model-selection.html" />
     <link rel="prev" title="3. Label Shift Adaptation" href="label-shift-adaptation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -99,7 +100,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -123,8 +124,8 @@
       
     
     
-    <img src="../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
-    <img src="../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
+    <img src="../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
+    <img src="../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
   
   
 </a></div>
@@ -182,14 +183,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -224,7 +225,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -238,7 +239,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -288,14 +289,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -376,7 +377,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -837,8 +838,7 @@ problem by quadratic programming. The method is proposed in
 <p>In QuaPy, <code class="docutils literal notranslate"><span class="pre">EDy</span></code> works for binary and
 multiclass problems and lets the user choose the pairwise distance through the
 <code class="docutils literal notranslate"><span class="pre">distance</span></code> parameter (<code class="docutils literal notranslate"><span class="pre">'manhattan'</span></code>, <code class="docutils literal notranslate"><span class="pre">'euclidean'</span></code>, or a custom callable).
-Because the optimization relies on <code class="docutils literal notranslate"><span class="pre">quadprog</span></code>, this method requires the
-optional dependency <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">quadprog</span></code>.</p>
+The optimization relies on <code class="docutils literal notranslate"><span class="pre">quadprog</span></code>, a standard QuaPy dependency.</p>
 </section>
 <section id="smm">
 <h4><span class="section-number">4.1.6.5. </span>SMM<a class="headerlink" href="#smm" title="Link to this heading">#</a></h4>
@@ -1016,10 +1016,45 @@ instances instead of first projecting them onto posterior probabilities through
 a classifier. In this sense, <code class="docutils literal notranslate"><span class="pre">EDx</span></code> is to <code class="docutils literal notranslate"><span class="pre">EDy</span></code> what <code class="docutils literal notranslate"><span class="pre">DMx</span></code> is to <code class="docutils literal notranslate"><span class="pre">DMy</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">EDx</span></code> works for binary and multiclass problems, accepts the same <code class="docutils literal notranslate"><span class="pre">distance</span></code>
 options as <code class="docutils literal notranslate"><span class="pre">EDy</span></code> (<code class="docutils literal notranslate"><span class="pre">'manhattan'</span></code>, <code class="docutils literal notranslate"><span class="pre">'euclidean'</span></code>, or a custom callable), and
-requires the optional dependency <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">quadprog</span></code>.</p>
+relies on <code class="docutils literal notranslate"><span class="pre">quadprog</span></code>, a standard QuaPy dependency.</p>
+</section>
+<section id="distribution-feature-matching-dfmrff">
+<h3><span class="section-number">4.2.4. </span>Distribution Feature Matching (DFMrff)<a class="headerlink" href="#distribution-feature-matching-dfmrff" title="Link to this heading">#</a></h3>
+<p>QuaPy exposes <code class="docutils literal notranslate"><span class="pre">qp.method.non_aggregative.DFMrff</span></code>, a covariate-space
+distribution-matching quantifier proposed in:</p>
+<p><a class="reference external" href="https://doi.org/10.1007/978-3-031-43412-9_5"><em>Dussap, B., Blanchard, G., &amp; Chérief-Abdellatif, B. E. (2023). Label shift
+quantification with robustness guarantees via distribution feature matching.
+In Joint European Conference on Machine Learning and Knowledge Discovery in
+Databases (pp. 69-85). Springer.</em></a></p>
+<p>The method matches the training and test distributions through a kernel
+embedding, approximated via random Fourier features (hence “RFF”) for
+computational efficiency; the authors report this to be the best-performing
+variant among the kernels they study (energy, Gaussian, Laplacian, and RFF),
+which is why <code class="docutils literal notranslate"><span class="pre">DFMrff</span></code> is the only one of them exposed as a named, public
+method. <code class="docutils literal notranslate"><span class="pre">DFMrff</span></code> accepts the following hyperparameters: <code class="docutils literal notranslate"><span class="pre">sigma</span></code> (the kernel
+smoothing parameter), <code class="docutils literal notranslate"><span class="pre">n_rff</span></code> (the number of random Fourier features,
+default 1000), <code class="docutils literal notranslate"><span class="pre">solver</span></code> and <code class="docutils literal notranslate"><span class="pre">solver_options</span></code> (passed to
+<code class="docutils literal notranslate"><span class="pre">scipy.optimize.minimize</span></code>), and <code class="docutils literal notranslate"><span class="pre">seed</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quapy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quapy.method.non_aggregative</span><span class="w"> </span><span class="kn">import</span> <span class="n">DFMrff</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">qp</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">fetch_UCIMulticlassDataset</span><span class="p">(</span><span class="s1">'dry-bean'</span><span class="p">)</span>
+<span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">train_test</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">DFMrff</span><span class="p">(</span><span class="n">n_rff</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="o">*</span><span class="n">train</span><span class="o">.</span><span class="n">Xy</span><span class="p">)</span>
+<span class="n">estim_prevalence</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">X</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Internally, <code class="docutils literal notranslate"><span class="pre">DFMrff</span></code> is a thin wrapper around <code class="docutils literal notranslate"><span class="pre">qunfold.KMM(kernel='rff')</span></code>
+(see the Composable Methods section below), and therefore requires the
+optional <code class="docutils literal notranslate"><span class="pre">qunfold</span></code> dependency. The other kernel choices for <code class="docutils literal notranslate"><span class="pre">KMM</span></code>, as well as
+arbitrary re-combinations of losses and feature representations, remain
+directly accessible through <code class="docutils literal notranslate"><span class="pre">quapy.method.composable.ComposableQuantifier</span></code>
+and <code class="docutils literal notranslate"><span class="pre">quapy.method.composable.QUnfoldWrapper</span></code>.</p>
 </section>
 <section id="readme">
-<h3><span class="section-number">4.2.4. </span>ReadMe<a class="headerlink" href="#readme" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">4.2.5. </span>ReadMe<a class="headerlink" href="#readme" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">ReadMe</span></code> is a non-aggregative quantification method proposed by
 <a class="reference external" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-5907.2009.00428.x">Hopkins, D. and King, G. (2007). A method of automated nonparametric content
 analysis for social science. American Journal of Political Science,
@@ -1510,7 +1545,7 @@ the optional MCMC dependencies, installed via
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1547,7 +1582,8 @@ the optional MCMC dependencies, installed via
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maximum-likelihood-prevalence-estimation-mlpe">4.2.1. Maximum Likelihood Prevalence Estimation (MLPE)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distribution-matching-x-dmx-and-hellinger-distance-x-hdx">4.2.2. Distribution Matching x (DMx) and Hellinger Distance x (HDx)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#energy-distance-x-edx">4.2.3. Energy Distance x (EDx)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#readme">4.2.4. ReadMe</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#distribution-feature-matching-dfmrff">4.2.4. Distribution Feature Matching (DFMrff)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#readme">4.2.5. ReadMe</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composable-methods">4.3. Composable Methods</a><ul class="nav section-nav flex-column">
@@ -1601,8 +1637,8 @@ the optional MCMC dependencies, installed via
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1635,7 +1671,7 @@ the optional MCMC dependencies, installed via
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

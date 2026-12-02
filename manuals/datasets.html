@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>1. Datasets &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation</title>
+    <title>1. Datasets &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation</title>
   
   
   
@@ -26,23 +26,23 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9f2a2228" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a47416a6"></script>
+    <script src="../_static/documentation_options.js?v=6ffd866b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'manuals/datasets';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -50,6 +50,7 @@
     <link rel="next" title="2. Evaluation" href="evaluation.html" />
     <link rel="prev" title="Manuals" href="../manuals.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -99,7 +100,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -123,8 +124,8 @@
       
     
     
-    <img src="../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
-    <img src="../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
+    <img src="../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
+    <img src="../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
   
   
 </a></div>
@@ -182,14 +183,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -224,7 +225,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -238,7 +239,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -288,14 +289,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -376,7 +377,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -1476,8 +1477,170 @@ training split and the validation split.</p>
 </table>
 </div>
 </section>
+<section id="text-embedding-datasets">
+<h2><span class="section-number">1.7. </span>Text Embedding Datasets<a class="headerlink" href="#text-embedding-datasets" title="Link to this heading">#</a></h2>
+<p>Analogously to the image datasets, QuaPy provides a collection of text classification
+datasets in the form of pre-generated embeddings.
+These embeddings were generated by fine-tuning a <code class="docutils literal notranslate"><span class="pre">roberta-base</span></code> model with
+<a class="reference external" href="https://github.com/AlexMoreo/textualdatasets_quapy">this extraction script</a>
+and are hosted in <a class="reference external" href="https://zenodo.org/records/23892102">Zenodo</a>.
+The code used to generate these embeddings is publicly available on GitHub at
+<a class="github reference external" href="https://github.com/AlexMoreo/textualdatasets_quapy">AlexMoreo/textualdatasets_quapy</a>,
+where more details on the fine-tuning and extraction process can be consulted; the extraction
+script also makes it easy to generate embeddings with other backbones.</p>
+<p>The public interface mirrors the one for image datasets:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quapy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qp</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">qp</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">fetch_text_embeddings</span><span class="p">(</span>
+    <span class="n">dataset_name</span><span class="o">=</span><span class="s1">'imdb'</span><span class="p">,</span>
+    <span class="n">embedding</span><span class="o">=</span><span class="s1">'features'</span><span class="p">,</span>
+    <span class="n">heldout_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">train_test</span>
+</pre></div>
+</div>
+<p>The available datasets are in <code class="docutils literal notranslate"><span class="pre">qp.datasets.TEXT_DATASETS</span></code>, and include 9 datasets:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">imdb</span></code> (<a class="reference external" href="https://huggingface.co/datasets/stanfordnlp/imdb">stanfordnlp/imdb</a>):
+Andrew L. Maas, Raymond E. Daly, Peter T. Pham, Dan Huang, Andrew Y. Ng, and Christopher Potts. Learning word vectors for sentiment analysis. ACL 2011.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rt</span></code> (<a class="reference external" href="https://huggingface.co/datasets/cornell-movie-review-data/rotten_tomatoes">cornell-movie-review-data/rotten_tomatoes</a>):
+Bo Pang and Lillian Lee. Seeing stars: Exploiting class relationships for sentiment categorization with respect to rating scales. ACL 2005.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">yelp</span></code> (<a class="reference external" href="https://huggingface.co/datasets/Yelp/yelp_review_full">Yelp/yelp_review_full</a>),
+<code class="docutils literal notranslate"><span class="pre">ag_news</span></code> (<a class="reference external" href="https://huggingface.co/datasets/fancyzhx/ag_news">fancyzhx/ag_news</a>),
+<code class="docutils literal notranslate"><span class="pre">dbpedia</span></code> (<a class="reference external" href="https://huggingface.co/datasets/fancyzhx/dbpedia_14">fancyzhx/dbpedia_14</a>), and
+<code class="docutils literal notranslate"><span class="pre">yahoo_answers</span></code> (<a class="reference external" href="https://huggingface.co/datasets/community-datasets/yahoo_answers_topics">community-datasets/yahoo_answers_topics</a>):
+Xiang Zhang, Junbo Zhao, and Yann LeCun. Character-level convolutional networks for text classification. NeurIPS 2015.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sst5</span></code> (<a class="reference external" href="https://huggingface.co/datasets/SetFit/sst5">SetFit/sst5</a>):
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher D. Manning, Andrew Ng, and Christopher Potts. Recursive deep models for semantic compositionality over a sentiment treebank. EMNLP 2013.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">20newsgroups</span></code> (<a class="reference external" href="https://huggingface.co/datasets/SetFit/20_newsgroups">SetFit/20_newsgroups</a>):
+Ken Lang. NewsWeeder: Learning to filter netnews. ICML 1995.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">trec</span></code> (<a class="reference external" href="https://huggingface.co/datasets/SetFit/TREC-QC">SetFit/TREC-QC</a>, coarse labels):
+Xin Li and Dan Roth. Learning question classifiers. COLING 2002.</p></li>
+</ul>
+<p>The available embedding types are in <code class="docutils literal notranslate"><span class="pre">qp.datasets.TEXT_EMBEDDINGS</span></code> (<code class="docutils literal notranslate"><span class="pre">features</span></code>, <code class="docutils literal notranslate"><span class="pre">logits</span></code>, and <code class="docutils literal notranslate"><span class="pre">predictions</span></code>),
+and the <code class="docutils literal notranslate"><span class="pre">heldout_only</span></code> argument has the same semantics as for the image datasets (see above).
+Note that some <code class="docutils literal notranslate"><span class="pre">features</span></code> files are large (around 2GB for <code class="docutils literal notranslate"><span class="pre">yelp</span></code> and <code class="docutils literal notranslate"><span class="pre">dbpedia</span></code>, and 4.5GB for <code class="docutils literal notranslate"><span class="pre">yahoo_answers</span></code>).</p>
+<p>Some statistics are shown in the following table:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Dataset</p></th>
+<th class="head"><p>backbone</p></th>
+<th class="head text-center"><p>classes</p></th>
+<th class="head text-center"><p>neural network train size</p></th>
+<th class="head text-center"><p>validation size</p></th>
+<th class="head text-center"><p>test size</p></th>
+<th class="head text-center"><p>feature dim</p></th>
+<th class="head text-center"><p>logit dim</p></th>
+<th class="head text-center"><p>prediction dim</p></th>
+<th class="head"><p>type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>imdb</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>20000</p></td>
+<td class="text-center"><p>5000</p></td>
+<td class="text-center"><p>25000</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>2</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-odd"><td><p>rt</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>8530</p></td>
+<td class="text-center"><p>1066</p></td>
+<td class="text-center"><p>1066</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-center"><p>2</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-even"><td><p>yelp</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>5</p></td>
+<td class="text-center"><p>640000</p></td>
+<td class="text-center"><p>10000</p></td>
+<td class="text-center"><p>50000</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>5</p></td>
+<td class="text-center"><p>5</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-odd"><td><p>ag_news</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>4</p></td>
+<td class="text-center"><p>110000</p></td>
+<td class="text-center"><p>10000</p></td>
+<td class="text-center"><p>7600</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>4</p></td>
+<td class="text-center"><p>4</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-even"><td><p>sst5</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>5</p></td>
+<td class="text-center"><p>8544</p></td>
+<td class="text-center"><p>1101</p></td>
+<td class="text-center"><p>2210</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>5</p></td>
+<td class="text-center"><p>5</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-odd"><td><p>20newsgroups</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>20</p></td>
+<td class="text-center"><p>9051</p></td>
+<td class="text-center"><p>2263</p></td>
+<td class="text-center"><p>7532</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>20</p></td>
+<td class="text-center"><p>20</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-even"><td><p>dbpedia</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>14</p></td>
+<td class="text-center"><p>550000</p></td>
+<td class="text-center"><p>10000</p></td>
+<td class="text-center"><p>70000</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>14</p></td>
+<td class="text-center"><p>14</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-odd"><td><p>yahoo_answers</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>10</p></td>
+<td class="text-center"><p>1390000</p></td>
+<td class="text-center"><p>10000</p></td>
+<td class="text-center"><p>60000</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>10</p></td>
+<td class="text-center"><p>10</p></td>
+<td><p>dense</p></td>
+</tr>
+<tr class="row-even"><td><p>trec</p></td>
+<td><p>roberta-base</p></td>
+<td class="text-center"><p>6</p></td>
+<td class="text-center"><p>4362</p></td>
+<td class="text-center"><p>1090</p></td>
+<td class="text-center"><p>500</p></td>
+<td class="text-center"><p>768</p></td>
+<td class="text-center"><p>6</p></td>
+<td class="text-center"><p>6</p></td>
+<td><p>dense</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="ifcb-plankton-dataset">
-<h2><span class="section-number">1.7. </span>IFCB Plankton dataset<a class="headerlink" href="#ifcb-plankton-dataset" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">1.8. </span>IFCB Plankton dataset<a class="headerlink" href="#ifcb-plankton-dataset" title="Link to this heading">#</a></h2>
 <p>IFCB is a dataset of plankton species in water samples hosted in <a class="reference external" href="https://zenodo.org/records/10036244">Zenodo</a>.
 This dataset is based on the data available publicly at <a class="reference external" href="https://github.com/hsosik/WHOI-Plankton">WHOI-Plankton repo</a>
 and the scripts for the processing are available at <a class="reference external" href="https://github.com/pglez82/IFCB_Zenodo">P. González’s repo</a>.</p>
@@ -1539,7 +1702,7 @@ P González, A Castaño, EE Peacock, J Díez, JJ Del Coz, HM Sosik
 Journal of Plankton Research 41 (4), 449-463</a>.</p>
 </section>
 <section id="adding-custom-datasets">
-<h2><span class="section-number">1.8. </span>Adding Custom Datasets<a class="headerlink" href="#adding-custom-datasets" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">1.9. </span>Adding Custom Datasets<a class="headerlink" href="#adding-custom-datasets" title="Link to this heading">#</a></h2>
 <p>It is straightforward to import your own datasets into QuaPy.
 I what follows, there are some code snippets for doing so; see also the example
 <a class="reference external" href="https://github.com/HLT-ISTI/QuaPy/blob/master/examples/3.custom_collection.py">3.custom_collection.py</a>.</p>
@@ -1588,7 +1751,7 @@ e.g.:</p>
 </pre></div>
 </div>
 <section id="data-processing">
-<h3><span class="section-number">1.8.1. </span>Data Processing<a class="headerlink" href="#data-processing" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">1.9.1. </span>Data Processing<a class="headerlink" href="#data-processing" title="Link to this heading">#</a></h3>
 <p>QuaPy implements a number of preprocessing functions in the package <code class="docutils literal notranslate"><span class="pre">qp.data.preprocessing</span></code>, including:</p>
 <ul class="simple">
 <li><p><em>text2tfidf</em>: tfidf vectorization</p></li>
@@ -1638,7 +1801,7 @@ inline (thus modifying the original dataset), or to return a modified copy.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1663,9 +1826,10 @@ inline (thus modifying the original dataset), or to return a modified copy.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lequa-2022-datasets">1.4. LeQua 2022 Datasets</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lequa-2024-datasets">1.5. LeQua 2024 Datasets</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-embedding-datasets">1.6. Image Embedding Datasets</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ifcb-plankton-dataset">1.7. IFCB Plankton dataset</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-custom-datasets">1.8. Adding Custom Datasets</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-processing">1.8.1. Data Processing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-embedding-datasets">1.7. Text Embedding Datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ifcb-plankton-dataset">1.8. IFCB Plankton dataset</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-custom-datasets">1.9. Adding Custom Datasets</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-processing">1.9.1. Data Processing</a></li>
 </ul>
 </li>
 </ul>
@@ -1693,8 +1857,8 @@ inline (thus modifying the original dataset), or to return a modified copy.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1727,7 +1891,7 @@ inline (thus modifying the original dataset), or to return a modified copy.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>quapy.functional &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation</title>
+    <title>quapy.functional &#8212; QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation</title>
   
   
   
@@ -25,28 +25,29 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=64cc4de3f052d77215f0" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9f2a2228" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=a47416a6"></script>
+    <script src="../../_static/documentation_options.js?v=6ffd866b"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/quapy/functional';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
   
@@ -96,7 +97,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -120,8 +121,8 @@
       
     
     
-    <img src="../../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
-    <img src="../../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.3 documentation - Home"/>
+    <img src="../../_static/quapy_logo.png" class="logo__image only-light" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
+    <img src="../../_static/quapy_logo_dark.png" class="logo__image only-dark pst-js-only" alt="QuaPy: A Python-based open-source framework for quantification 0.2.4 documentation - Home"/>
   
   
 </a></div>
@@ -179,14 +180,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -233,7 +234,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -283,14 +284,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -345,7 +346,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -1060,6 +1061,140 @@
 <span class="n">uniform_simplex_sampling</span> <span class="o">=</span> <span class="n">uniform_prevalence_sampling</span>
 
 
+<div class="viewcode-block" id="uniform_shift_sampling">
+<a class="viewcode-back" href="../../quapy.html#quapy.functional.uniform_shift_sampling">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">uniform_shift_sampling</span><span class="p">(</span><span class="n">reference_prev</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+                           <span class="n">shift</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span>
+                           <span class="n">max_shift</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+                           <span class="n">min_shift</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span>
+                           <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                           <span class="n">max_attempts</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+                           <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Samples prevalence vectors so that the amount of shift with respect to a reference prevalence vector</span>
+<span class="sd">    (e.g., the training prevalence) is uniformly distributed, as opposed to :meth:`uniform_prevalence_sampling`,</span>
+<span class="sd">    in which the prevalence vectors themselves are uniformly distributed over the simplex (and the shift is not).</span>
+
+<span class="sd">    The sampling proceeds as follows. A target shift :math:`s` is drawn uniformly at random in the interval</span>
+<span class="sd">    :math:`[s_{max}\\cdot m_{min}, s_{max}\\cdot m_{max}]`, where :math:`s_{max}` is the largest shift attainable</span>
+<span class="sd">    in the simplex and :math:`m_{min}`, :math:`m_{max}` are `min_shift` and `max_shift`. A direction is then drawn by sampling a point :math:`v` uniformly at random</span>
+<span class="sd">    on the boundary of the simplex (i.e., a facet is chosen at random and a point is drawn uniformly within</span>
+<span class="sd">    it), and extending the ray that starts at the reference prevalence :math:`q` and passes through</span>
+<span class="sd">    :math:`v` up to the boundary of the simplex, at point :math:`v^*` (which coincides with :math:`v` whenever</span>
+<span class="sd">    :math:`q` lies in the interior of the simplex). If the shift at :math:`v^*` is smaller than :math:`s`,</span>
+<span class="sd">    the direction is rejected and a new one is drawn (the target shift is kept). Otherwise, the prevalence</span>
+<span class="sd">    vector :math:`p=q+t(v^*-q)` with shift exactly :math:`s` is found by bisection on :math:`t\in[0,1]`.</span>
+<span class="sd">    Since :math:`s` is drawn first and only the direction is subject to rejection, the shift of the returned</span>
+<span class="sd">    prevalence vectors is exactly uniform in :math:`[s_{max}\\cdot m_{min}, s_{max}\\cdot m_{max}]`, irrespective of</span>
+<span class="sd">    how the directions are proposed; the proposal only determines how the prevalence vectors are distributed among those that</span>
+<span class="sd">    display the same amount of shift. In the binary case, this amounts to choosing either side of :math:`q`</span>
+<span class="sd">    with equal probability whenever both sides can realize the target shift.</span>
+
+<span class="sd">    Directions are proposed uniformly on the boundary in the first attempts; if these get rejected</span>
+<span class="sd">    (which happens for large target shifts, that are attainable only along directions pointing towards</span>
+<span class="sd">    some vertex of the simplex), the proposal is progressively concentrated towards the vertices by sampling</span>
+<span class="sd">    :math:`v` within the facet from a Dirichlet distribution with decreasing concentration parameter. If no</span>
+<span class="sd">    direction has been accepted after `max_attempts` attempts, the direction is taken towards a vertex that</span>
+<span class="sd">    attains the target shift.</span>
+
+<span class="sd">    The largest attainable shift :math:`s_{max}` is computed as the maximum shift over the vertices of the simplex,</span>
+<span class="sd">    which is where the maximum of any convex shift measure (e.g., all the measures in :mod:`quapy.error`) is</span>
+<span class="sd">    attained. The shift measure is only required to be continuous, with :math:`\mathrm{shift}(q)=0`; it need</span>
+<span class="sd">    not be convex for the bisection to succeed, but in that case :math:`s_{max}` may be underestimated.</span>
+
+<span class="sd">    :param reference_prev: array-like of shape `(n_classes,)`, the prevalence vector with respect to which</span>
+<span class="sd">        the shift is measured (typically, the training prevalence)</span>
+<span class="sd">    :param shift: a callable that receives a prevalence vector `p` (np.ndarray of shape `(n_classes,)`)</span>
+<span class="sd">        and returns the amount of shift (a non-negative float) between `p` and the reference prevalence</span>
+<span class="sd">    :param max_shift: float in (0,1), the fraction of the largest attainable shift up to which the coverage</span>
+<span class="sd">        is uniform (default 0.95). The largest attainable shift is realized only by one vertex of the simplex</span>
+<span class="sd">        (i.e., by a prevalence vector in which one class takes all the mass), so that generating samples with</span>
+<span class="sd">        shift close to the maximum would amount to generating many degenerate samples. Values of `max_shift`</span>
+<span class="sd">        close to 1 also increase the number of rejected directions.</span>
+<span class="sd">    :param min_shift: float in [0,1), the fraction of the largest attainable shift from which the coverage</span>
+<span class="sd">        is uniform (default 0). Must be smaller than `max_shift`. Together with `max_shift`, this parameter</span>
+<span class="sd">        allows restricting the sampling to a band of shift values (e.g., low, mid, or high shift).</span>
+<span class="sd">    :param size: number of prevalence vectors to return</span>
+<span class="sd">    :param max_attempts: maximum number of directions to propose for a given target shift before falling back</span>
+<span class="sd">        to a direction towards a vertex</span>
+<span class="sd">    :param tol: tolerance of the bisection on the shift value</span>
+<span class="sd">    :return: `np.ndarray` of shape `(size, n_classes,)` if `size&gt;1`, or of shape `(n_classes,)` otherwise</span>
+<span class="sd">    """</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">reference_prev</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">q</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">q</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">),</span> \
+        <span class="sa">f</span><span class="s1">'the reference prevalence </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s1"> is not a valid prevalence vector'</span>
+    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">max_shift</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'max_shift must be in the open interval (0,1)'</span>
+    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">min_shift</span> <span class="o">&lt;</span> <span class="n">max_shift</span><span class="p">,</span> <span class="s1">'min_shift must be in [0, max_shift)'</span>
+    <span class="n">n_classes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+
+    <span class="n">vertices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n_classes</span><span class="p">)</span>
+    <span class="n">vertex_shift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="n">shift</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">s_max</span> <span class="o">=</span> <span class="n">vertex_shift</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">s_max</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'the shift measure is zero at every vertex of the simplex'</span>
+    <span class="n">s_low</span><span class="p">,</span> <span class="n">s_high</span> <span class="o">=</span> <span class="n">min_shift</span> <span class="o">*</span> <span class="n">s_max</span><span class="p">,</span> <span class="n">max_shift</span> <span class="o">*</span> <span class="n">s_max</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_boundary</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+        <span class="c1"># extends the ray from q through v up to the boundary of the simplex</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">v</span> <span class="o">-</span> <span class="n">q</span>
+        <span class="n">neg</span> <span class="o">=</span> <span class="n">u</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-12</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">neg</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># v == q (zero direction)</span>
+        <span class="n">t_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">neg</span><span class="p">]</span> <span class="o">/</span> <span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="n">neg</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">q</span> <span class="o">+</span> <span class="n">t_max</span> <span class="o">*</span> <span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bisect</span><span class="p">(</span><span class="n">v_star</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">v_star</span> <span class="o">-</span> <span class="n">q</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+            <span class="n">mid</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">shift</span><span class="p">(</span><span class="n">q</span> <span class="o">+</span> <span class="n">mid</span> <span class="o">*</span> <span class="n">u</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">s</span><span class="p">:</span>
+                <span class="n">lo</span> <span class="o">=</span> <span class="n">mid</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">hi</span> <span class="o">=</span> <span class="n">mid</span>
+            <span class="k">if</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">q</span> <span class="o">+</span> <span class="n">hi</span> <span class="o">*</span> <span class="n">u</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">propose_boundary_point</span><span class="p">(</span><span class="n">alpha</span><span class="p">):</span>
+        <span class="c1"># draws a point on a random facet of the simplex: uniformly if alpha==1, or concentrated towards the</span>
+        <span class="c1"># vertices of the facet if alpha&lt;1</span>
+        <span class="n">facet</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="n">n_classes</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">alpha</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">uniform_prevalence_sampling</span><span class="p">(</span><span class="n">n_classes</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_classes</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">alpha</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">facet</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span>
+
+    <span class="c1"># Dirichlet concentration schedule for the direction proposals: uniform (alpha=1) for the first attempts,</span>
+    <span class="c1"># then progressively concentrated towards the vertices</span>
+    <span class="n">n_uniform_attempts</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">alpha_min</span> <span class="o">=</span> <span class="mf">1e-3</span>
+
+    <span class="n">prevs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">n_classes</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">s_low</span><span class="p">,</span> <span class="n">s_high</span><span class="p">)</span>
+        <span class="n">v_star</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_attempts</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">attempt</span> <span class="o">&lt;</span> <span class="n">n_uniform_attempts</span><span class="p">:</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="n">propose_boundary_point</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="n">propose_boundary_point</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">alpha_min</span><span class="p">,</span> <span class="mf">0.7</span> <span class="o">**</span> <span class="p">(</span><span class="n">attempt</span> <span class="o">-</span> <span class="n">n_uniform_attempts</span><span class="p">)))</span>
+            <span class="n">candidate</span> <span class="o">=</span> <span class="n">to_boundary</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">candidate</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">shift</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">s</span><span class="p">:</span>
+                <span class="n">v_star</span> <span class="o">=</span> <span class="n">candidate</span>
+                <span class="k">break</span>
+        <span class="k">if</span> <span class="n">v_star</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># fall back to a vertex that attains the target shift (the argmax vertex always does, since s &lt; s_max)</span>
+            <span class="n">feasible</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">vertex_shift</span> <span class="o">&gt;=</span> <span class="n">s</span><span class="p">)</span>
+            <span class="n">v_star</span> <span class="o">=</span> <span class="n">vertices</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">feasible</span><span class="p">)]</span>
+        <span class="n">prevs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">bisect</span><span class="p">(</span><span class="n">v_star</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">prevs</span> <span class="o">=</span> <span class="n">prevs</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">prevs</span></div>
+
+
+
 <span class="c1"># ------------------------------------------------------------------------------------------</span>
 <span class="c1"># Adjustment</span>
 <span class="c1"># ------------------------------------------------------------------------------------------</span>
@@ -1252,8 +1387,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=64cc4de3f052d77215f0"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=64cc4de3f052d77215f0"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1286,7 +1421,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.22.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>
