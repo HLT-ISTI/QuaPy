@@ -1,7 +1,7 @@
 import numpy as np
 import quapy as qp
 from quapy.data.datasets import fetch_UCIMulticlassDataset
-from quapy.protocol import APP, NPP, UPP, DirichletProtocol
+from quapy.protocol import APP, NPP, UPP, DirichletProtocol, UniformShiftProtocol
 
 
 """
@@ -23,6 +23,7 @@ def protocols():
     yield 'app-kraemer', 'Artificial Prevalence Protocol (Kraemer)', UPP(test, repeats=5000, sample_size=500)
     yield 'npp', 'Natural Prevalence Protocol', NPP(test, repeats=1000, sample_size=100)
     yield 'dirichlet', 'Dirichlet(alpha=0.2)', DirichletProtocol(test, alpha=0.2, repeats=5000, sample_size=100)
+    yield 'uniform-shift', 'Uniform-Shift Protocol (AE, max_shift=0.95)', UniformShiftProtocol(test, reference_prev=train.prevalence(), shift='ae', repeats=5000, sample_size=100)
 
 for file_name, prot_name, protocol in protocols():
     app_points = {

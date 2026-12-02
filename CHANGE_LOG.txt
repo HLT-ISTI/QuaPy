@@ -1,3 +1,19 @@
+Change Log 0.2.4
+-----------------
+
+- Added UniformShiftProtocol, a sampling protocol that generates samples whose amount of shift with respect
+  to a reference prevalence (as measured by any error measure, or a user-defined one) is uniformly
+  distributed, as opposed to UPP, in which the prevalence vectors are uniformly distributed. The range of
+  shift covered can be restricted via min_shift and max_shift.
+
+- Making DFM-RFF method explicit, and improved documentation.
+
+- Promoted quadprog (required by EDx/EDy) from an optional to a standard dependency; the minimum
+  supported Python version is now 3.9.
+
+- Added text-embedding-based datasets (roberta-base) including IMDb, Rotten Tomatoes, Yelp, AG News, SST-5,
+  20Newsgroups, DBpedia, Yahoo Answers, TREC (see qp.datasets.fetch_text_embeddings).
+
 Change Log 0.2.3
 -----------------
 
