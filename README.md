@@ -1,6 +1,6 @@
 # QuaPy
 
-## version 0.2.5
+## version 0.2.6
 
 QuaPy is an open source framework for quantification (a.k.a. supervised prevalence estimation, or learning to quantify)
 written in Python.

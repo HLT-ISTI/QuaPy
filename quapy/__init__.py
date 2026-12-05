@@ -17,7 +17,7 @@ try:
 except ImportError:
     plot = None
 
-__version__ = '0.2.5'
+__version__ = '0.2.6'
 
 
 def _default_cls():
