@@ -3,6 +3,9 @@ Change Log 0.2.5
 
 - (in development)
 
+- UCI multiclass loading one-hot encodes feature columns that are not numeric,
+  so datasets such as abalone no longer fail while converting features to float.
+
 Change Log 0.2.4
 -----------------
 

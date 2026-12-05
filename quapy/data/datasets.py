@@ -763,11 +763,29 @@ def fetch_UCIMulticlassLabelledCollection(dataset_name, data_home=None, min_clas
     file = join(data_home, 'uci_multiclass', dataset_name+'.pkl')
     
     def dummify_categorical_features(df_features, dataset_id):
+        # Integer codes that are categorical even though UCI stores them as numbers.
         categorical_features = {
             158: ["S1", "C1", "S2", "C2", "S3", "C3", "S4", "C4", "S5", "C5"],  # poker_hand
         }
 
-        categorical = categorical_features.get(dataset_id, [])
+        categorical = list(categorical_features.get(dataset_id, []))
+        named = set(categorical)
+        for column in df_features.columns:
+            if column in named:
+                continue
+            series = df_features[column]
+            # bool and other numeric dtypes already survive to_numpy(dtype=float64).
+            if pd.api.types.is_numeric_dtype(series):
+                continue
+            # Numeric text such as "10" stays one column. Values that are not
+            # numbers, such as abalone Sex (M/F/I), are one-hot encoded.
+            try:
+                coerced = pd.to_numeric(series, errors="coerce")
+            except (TypeError, ValueError):
+                categorical.append(column)
+                continue
+            if bool((series.notna() & coerced.isna()).any()):
+                categorical.append(column)
 
         X = df_features.copy()
         if categorical:
