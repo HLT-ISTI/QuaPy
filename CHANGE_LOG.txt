@@ -3,6 +3,12 @@ Change Log 0.2.5
 
 - (in development)
 
+- Fixed a regression in fetch_UCIMulticlassDataset by which datasets containing non-numeric (string)
+  feature columns, such as abalone (and obesity, nursery, molecular, connect-4, chess), failed to load
+  with "could not convert string to float". Such columns are now one-hot encoded again, as they were
+  prior to 0.2.3, while the integer-coded categorical columns of poker_hand remain explicitly dummified.
+  Reported in issue #54; fix based on PR #55 by Yurii201811.
+
 Change Log 0.2.4
 -----------------
 

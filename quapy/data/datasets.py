@@ -763,6 +763,9 @@ def fetch_UCIMulticlassLabelledCollection(dataset_name, data_home=None, min_clas
     file = join(data_home, 'uci_multiclass', dataset_name+'.pkl')
     
     def dummify_categorical_features(df_features, dataset_id):
+        # Columns that are categorical even though UCI stores them as integers
+        # (e.g. poker_hand's suit/rank codes); without this they would be read as
+        # numeric features instead of being one-hot encoded.
         categorical_features = {
             158: ["S1", "C1", "S2", "C2", "S3", "C3", "S4", "C4", "S5", "C5"],  # poker_hand
         }
@@ -772,7 +775,10 @@ def fetch_UCIMulticlassLabelledCollection(dataset_name, data_home=None, min_clas
         X = df_features.copy()
         if categorical:
             X[categorical] = X[categorical].astype("category")
-            X = pd.get_dummies(X, columns=categorical, drop_first=True)
+        # One-hot encode every categorical/object column. pd.get_dummies auto-selects
+        # object and category dtypes, which also covers genuine string features such as
+        # abalone's 'Sex' (M/F/I); purely numeric columns are left untouched.
+        X = pd.get_dummies(X, drop_first=True)
 
         return X
 
