@@ -14,6 +14,8 @@ Change Log 0.2.6
 - Fixed UPP crashing with repeats=1 (uniform_simplex_sampling returns a flat vector when size=1).
 - Fixed EMQ calibration (calib=...) with numeric labels other than 0..n-1 (e.g., {-1,1}): targets were wrong
   or crashed. Now one-hot encoded against classes_.
+- Fixed calibration wrappers in quapy.classification.calibration with labels other than 0..n-1 (PR #56,
+  by yqia03).
 
 Change Log 0.2.5
 -----------------
