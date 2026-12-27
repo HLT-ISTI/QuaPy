@@ -91,8 +91,8 @@ class RecalibratedProbabilisticClassifierBase(BaseEstimator, RecalibratedProbabi
             self.classifier, X, y, cv=self.val_split, n_jobs=self.n_jobs, verbose=self.verbose, method='predict_proba'
         )
         self.classifier.fit(X, y)
-        nclasses = len(np.unique(y))
-        self.calibration_function = self.calibrator(posteriors, np.eye(nclasses)[y], posterior_supplied=True)
+        one_hot_labels = (np.asarray(y)[:, None] == self.classes_).astype(float)
+        self.calibration_function = self.calibrator(posteriors, one_hot_labels, posterior_supplied=True)
         return self
 
     def fit_tr_val(self, X, y):
@@ -111,8 +111,10 @@ class RecalibratedProbabilisticClassifierBase(BaseEstimator, RecalibratedProbabi
         )
         self.classifier.fit(Xtr, ytr)
         posteriors = self.classifier.predict_proba(Xva)
-        nclasses = len(np.unique(yva))
-        self.calibration_function = self.calibrator(posteriors, np.eye(nclasses)[yva], posterior_supplied=True)
+        one_hot_labels = (np.asarray(yva)[:, None] == self.classes_).astype(float)
+        if not one_hot_labels.any(axis=1).all():
+            raise ValueError('calibration labels include classes not learned by the classifier')
+        self.calibration_function = self.calibrator(posteriors, one_hot_labels, posterior_supplied=True)
         return self
 
     def predict(self, X):
