@@ -38,6 +38,7 @@ AGGREGATIVE_METHODS = {
     _bayesian.BayesianKDEy,
     _bayesian.BayesianMAPLS,
     confidence.PQ,
+    confidence.GSLS,
 }
 
 BINARY_METHODS = {
@@ -69,6 +70,7 @@ MULTICLASS_METHODS = {
     confidence.BayesianCC,
     _bayesian.BayesianKDEy,
     _bayesian.BayesianMAPLS,
+    confidence.GSLS,
     non_aggregative.EDx,
 }
 

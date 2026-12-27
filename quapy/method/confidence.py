@@ -11,7 +11,7 @@ import quapy.functional as F
 from quapy.functional import CompositionalTransformation, CLRtransformation, ILRtransformation
 from quapy.data import LabelledCollection
 from quapy.method.aggregative import AggregativeQuantifier, AggregativeCrispQuantifier, AggregativeSoftQuantifier, BinaryAggregativeQuantifier
-from scipy.stats import chi2
+from scipy.stats import chi2, norm
 from sklearn.utils import resample
 from abc import ABC, abstractmethod
 from scipy.special import factorial
@@ -369,6 +369,30 @@ class ConfidenceIntervals(ConfidenceRegionABC):
         self.I_low, self.I_high = np.percentile(samples, q=[low_perc, high_perc], axis=0)
         self._samples = samples
         self.alpha = alpha
+
+    @classmethod
+    def from_bounds(cls, point_estimate, I_low, I_high, confidence_level=0.95):
+        """
+        Instantiates the intervals from explicit class-wise bounds, for methods that derive the intervals
+        analytically rather than from samples (e.g., :class:`GSLS`). The resulting object has no samples.
+
+        :param point_estimate: np.ndarray of shape (n_classes,)
+        :param I_low: np.ndarray of shape (n_classes,), lower bounds
+        :param I_high: np.ndarray of shape (n_classes,), upper bounds
+        :param confidence_level: float, the confidence level the bounds correspond to (default 0.95)
+        :return: an instance of :class:`ConfidenceIntervals`
+        """
+        assert 0 < confidence_level < 1, f'{confidence_level=} must be in range(0,1)'
+        I_low, I_high = np.asarray(I_low, dtype=float), np.asarray(I_high, dtype=float)
+        assert I_low.shape == I_high.shape == np.shape(point_estimate), 'unexpected shapes'
+        assert np.all(I_low <= I_high), 'lower bounds must not exceed upper bounds'
+        region = cls.__new__(cls)
+        region.means_ = np.asarray(point_estimate, dtype=float)
+        region.confidence_level = confidence_level
+        region.alpha = 1 - confidence_level
+        region.I_low, region.I_high = I_low, I_high
+        region._samples = None
+        return region
 
     @property
     def samples(self):
@@ -1084,6 +1108,294 @@ class PQ(AggregativeSoftQuantifier, BinaryAggregativeQuantifier):
         samples = self.prev_distribution
         region = WithConfidenceABC.construct_region(samples, confidence_level=confidence_level, method=self.region, bonferroni=self.bonferroni)
         return point_estimate, region
+
+    def predict_conf(self, instances, confidence_level=None) -> (np.ndarray, ConfidenceRegionABC):
+        predictions = self.classify(instances)
+        return self.aggregate_conf(predictions, confidence_level=confidence_level)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Gain-Some-Lose-Some (GSLS)
+# ---------------------------------------------------------------------------------------------------------------
+
+def _gsls_remain_exact(calib_hist, target_hist):
+    """
+    Exact solution to the GSLS fitting problem: finds the "remain" histogram `R` maximizing `a+b`, with
+    `a = min_i C_i/R_i = 1-w_loss` and `b = min_i T_i/R_i = 1-w_gain` (minima over the bins with `R_i>0`).
+
+    Restricting `R` to the bins `S` in which both histograms are non-zero, and writing `a=t*s`, `b=(1-t)*s`, the
+    largest feasible `s` for a given `t` is `f(t) = sum_{i in S} min(C_i/t, T_i/(1-t))`. Since `f` is convex
+    between consecutive breakpoints `t_i = C_i/(C_i+T_i)`, its maximum is attained at one of them. Any `R` not
+    restricted to `S` yields `a=0` or `b=0`, hence `a+b<=1`, which is attained by `R=C`.
+
+    :param calib_hist: np.ndarray, histogram (summing to 1) of the calibration posteriors
+    :param target_hist: np.ndarray, histogram (summing to 1) of the target posteriors
+    :return: np.ndarray, the remain histogram (summing to 1)
+    """
+    S = (calib_hist > 0) & (target_hist > 0)
+    if np.any(S):
+        c, t = calib_hist[S], target_hist[S]
+        breakpoints = c / (c + t)
+        f = np.minimum(c[None, :] / breakpoints[:, None], t[None, :] / (1 - breakpoints[:, None])).sum(axis=1)
+        k = np.argmax(f)
+        if f[k] > 1:
+            a, b = breakpoints[k] * f[k], (1 - breakpoints[k]) * f[k]
+            remain = np.zeros(len(calib_hist))
+            remain[S] = np.minimum(c / a, t / b)
+            return remain / remain.sum()
+    return calib_hist / calib_hist.sum()
+
+
+def _gsls_remain_slsqp(calib_hist, target_hist, random_state=0, n_restarts=10, max_iter=1500):
+    """
+    Fits the GSLS model as in the original implementation by Denham et al., i.e., by numerically maximizing
+    `min(C/R) + min(T/R)` with SLSQP from `n_restarts` random initializations. The objective is non-smooth, and
+    the optimizer often returns sub-optimal solutions; prefer :meth:`_gsls_remain_exact` unless the original
+    behaviour is to be reproduced. Unlike the original code, unsuccessful runs are not treated as errors; the
+    best solution across restarts is returned.
+    """
+    from scipy.optimize import minimize, Bounds
+
+    S = (calib_hist > 0) & (target_hist > 0)
+    if not np.any(S):
+        return calib_hist / calib_hist.sum()
+    c, t = calib_hist[S], target_hist[S]
+
+    def neg_objective(r):
+        nz = r != 0
+        return -(np.min(c[nz] / r[nz]) + np.min(t[nz] / r[nz]))
+
+    def neg_objective_jac(r):
+        nz = r != 0
+        r_nz, jac_nz = r[nz], np.zeros(nz.sum())
+        for h in (c[nz], t[nz]):
+            ratios = h / r_nz
+            argmins = ratios == ratios.min()
+            jac_nz[argmins] += h[argmins] / r_nz[argmins] ** 2
+        jac = np.zeros_like(r)
+        jac[nz] = jac_nz
+        return jac
+
+    rng = np.random.RandomState(random_state)
+    best_r, best_value = None, np.inf
+    for _ in range(n_restarts):
+        result = minimize(
+            neg_objective, x0=rng.dirichlet(np.ones(len(c))), jac=neg_objective_jac, method='SLSQP',
+            bounds=Bounds(lb=0, ub=np.inf), options={'maxiter': max_iter},
+            constraints={'type': 'eq', 'fun': lambda r: 1 - r.sum(), 'jac': lambda r: -np.ones_like(r)},
+        )
+        r = result.x / result.x.sum()
+        value = neg_objective(r)
+        if value < best_value:
+            best_r, best_value = r, value
+
+    remain = np.zeros(len(calib_hist))
+    remain[S] = best_r
+    return remain
+
+
+def _gsls_complement_weight(mixture_hist, remain_hist):
+    """
+    Minimal weight `w` of the complementary component (loss or gain) in `mixture = (1-w)*remain + w*complement`.
+    """
+    nz = remain_hist > 0
+    return float(np.clip(1 - np.min(mixture_hist[nz] / remain_hist[nz]), 0, 1))
+
+
+def _gsls_count_pmf(target_posteriors, loss_weight, gain_weight):
+    """
+    Distribution of the number of positives in the target sample under the GSLS model: the count in the "source"
+    is approximated by a Gaussian approximation of the Poisson-binomial over the target posteriors (rescaled to the
+    size of the source); a number of positives is then lost (uniformly distributed among its feasible values) and a
+    number of positives is gained (uniformly distributed in `[0, n_gain]`).
+
+    :param target_posteriors: np.ndarray of shape `(n,)`, posteriors of the positive class in the target sample
+    :param loss_weight: float in [0,1]
+    :param gain_weight: float in [0,1]
+    :return: np.ndarray of shape `(n+1,)`, the probability of each count
+    """
+    n = len(target_posteriors)
+    if loss_weight == 1:  # losing all the source is equivalent to gaining all the target
+        loss_weight, gain_weight = 0., 1.
+    n_gain = int(round(n * gain_weight))
+    n_remain = n - n_gain
+    n_source = int(round(n_remain / (1 - loss_weight)))
+    n_loss = n_source - n_remain
+
+    # source
+    source_pmf = np.zeros(n_source + 1)
+    if n_source > 0:
+        scale = n_source / n
+        mean = target_posteriors.sum() * scale
+        var = (target_posteriors * (1 - target_posteriors)).sum() * scale ** 2
+        if var > 0:
+            source_pmf = norm.pdf(np.arange(n_source + 1), loc=mean, scale=np.sqrt(var))
+        if source_pmf.sum() > 0:
+            source_pmf /= source_pmf.sum()
+        else:
+            # degenerate cases: the mass is split between the counts adjacent to the mean
+            lo, hi = int(np.floor(mean)), min(int(np.ceil(mean)), n_source)
+            source_pmf[hi] = mean - lo
+            source_pmf[lo] += 1 - source_pmf[hi]
+    else:
+        source_pmf[0] = 1.
+
+    # remain = source - loss: for s positives in the source, the number of remaining positives is uniformly
+    # distributed in [max(0, s-n_loss), min(s, n_remain)]
+    if n_loss == 0:
+        remain_pmf = source_pmf
+    else:
+        s = np.arange(n_source + 1)
+        lo, hi = np.maximum(0, s - n_loss), np.minimum(s, n_remain)
+        w = source_pmf / (hi - lo + 1)
+        diff = np.zeros(n_remain + 2)
+        np.add.at(diff, lo, w)
+        np.add.at(diff, hi + 1, -w)
+        remain_pmf = np.cumsum(diff)[:-1]
+
+    # target = remain + gain, with gain uniform in [0, n_gain] (convolution as a moving sum)
+    if n_gain == 0:
+        return remain_pmf
+    cum = np.concatenate([[0.], np.cumsum(remain_pmf)])
+    k = np.arange(n + 1)
+    return (cum[np.minimum(k, n_remain) + 1] - cum[np.maximum(0, k - n_gain)]) / (n_gain + 1)
+
+
+def _equal_tailed_interval(pmf, mass):
+    """
+    Equal-tailed interval (in counts) of a discrete distribution, at least as wide as the requested mass.
+    """
+    cdf = np.cumsum(pmf)
+    low = int(np.searchsorted(cdf, (1 - mass) / 2, side='right'))
+    high = min(int(np.searchsorted(cdf, (1 + mass) / 2, side='left')), len(pmf) - 1)
+    return low, high
+
+
+class GSLS(AggregativeSoftQuantifier, WithConfidenceABC):
+    """
+    Gain-Some-Lose-Some (GSLS) quantifier, proposed by Denham, Lai, Sinha, and Naeem in
+    "Gain-Some-Lose-Some: Reliable Quantification Under General Dataset Shift" (IEEE ICDM 2021), and further
+    analysed in `"Dynamic Quantification With Constrained Error Under Unknown General Dataset Shift"
+    (IEEE TKDE 2024) <https://doi.org/10.1109/TKDE.2023.3349286>`_.
+
+    GSLS produces class-wise prediction intervals meant to remain reliable under general dataset shift (i.e., not
+    only under prior probability shift). For each class (in a one-vs-rest fashion), the histograms of posterior
+    probabilities in the validation data and in the test sample are modelled as mixtures
+    `val = (1-w_loss)*remain + w_loss*loss` and `test = (1-w_gain)*remain + w_gain*gain` sharing a common "remain"
+    component, choosing the weights that minimize `w_loss + w_gain`. The interval is derived from the distribution
+    of positive counts resulting from a PCC-like estimate from which an unknown number of positives is lost, and to
+    which an unknown number of positives is gained. The point estimate is the mean of that distribution. In the
+    binary case, the negative class mirrors the positive one; in the multiclass case, the class-wise means are
+    normalized to sum to 1 (while the intervals are not).
+
+    This is a re-implementation, not a wrapper of the authors' code. Unlike the original implementation, the
+    weights are, by default, found exactly (see `solver`).
+
+    :param classifier: a scikit-learn's BaseEstimator, or None, in which case the classifier is taken to be
+        the one indicated in `qp.environ['DEFAULT_CLS']`
+    :param fit_classifier: whether to train the learner (default is True). Set to False if the
+        learner has been trained outside the quantifier.
+    :param val_split: specifies the data used for generating the (calibration) posterior probabilities. This
+        specification can be made as float in (0, 1) indicating the proportion of stratified held-out validation set
+        to be extracted from the training set; or as an integer (default 5), indicating that the predictions
+        are to be generated in a `k`-fold cross-validation manner (with this integer indicating the value
+        for `k`); or as a tuple `(X,y)` defining the specific set of data to use for validation.
+    :param nbins: number of bins of the histograms, or 'auto' (default) for `round(2*min(n_val, n_test)^(2/5))`
+    :param equiprobable_bins: if True (default), the bin edges are the quantiles of the validation posteriors of
+        each class; if False, the bins are equally spaced in [0, 1]
+    :param solver: 'exact' (default) solves the fitting problem exactly and deterministically; 'slsqp' replicates
+        the numerical optimization of the original implementation (SLSQP with random restarts), which often
+        returns sub-optimal (i.e., larger) loss and gain weights, and hence wider intervals; this option is only
+        meant for reproducing the original results
+    :param confidence_level: float in (0, 1), the confidence level of the intervals (default 0.95)
+    :param random_state: seed for the random restarts of the 'slsqp' solver (default 0)
+    """
+
+    SOLVERS = ['exact', 'slsqp']
+
+    def __init__(self,
+                 classifier: BaseEstimator = None,
+                 fit_classifier=True,
+                 val_split=5,
+                 nbins='auto',
+                 equiprobable_bins=True,
+                 solver='exact',
+                 confidence_level=0.95,
+                 random_state=0):
+        assert nbins == 'auto' or (isinstance(nbins, int) and nbins > 0), \
+            f'unexpected value for {nbins=}; must be "auto" or a positive integer'
+        assert solver in GSLS.SOLVERS, f'unknown {solver=}; valid ones are {GSLS.SOLVERS}'
+        assert 0 < confidence_level < 1, f'{confidence_level=} must be in range(0,1)'
+        super().__init__(classifier, fit_classifier, val_split)
+        self.nbins = nbins
+        self.equiprobable_bins = equiprobable_bins
+        self.solver = solver
+        self.confidence_level = confidence_level
+        self.random_state = random_state
+
+    def aggregation_fit(self, classif_predictions, labels):
+        classif_predictions = np.asarray(classif_predictions, dtype=float)
+        assert np.all((classif_predictions >= 0) & (classif_predictions <= 1)), \
+            'posterior probabilities must lie in [0, 1]'
+        self.val_posteriors_ = classif_predictions
+        return self
+
+    def _bin_edges(self, val_posteriors, nbins):
+        if not self.equiprobable_bins:
+            return np.linspace(0, 1, nbins + 1)
+        edges = np.unique(np.quantile(val_posteriors, np.linspace(0, 1, nbins + 1)))
+        if len(edges) < 2:
+            return np.array([0., 1.])
+        edges[0], edges[-1] = 0., 1.
+        return edges
+
+    def _quantify_class(self, val_posteriors, test_posteriors, confidence_level):
+        """
+        Returns the point estimate and the interval (as proportions) for one class (one-vs-rest)
+        """
+        n = len(test_posteriors)
+        nbins = self.nbins
+        if nbins == 'auto':
+            nbins = max(1, round(2 * min(len(val_posteriors), n) ** (2 / 5)))
+        edges = self._bin_edges(val_posteriors, nbins)
+        val_hist = np.histogram(val_posteriors, bins=edges)[0] / len(val_posteriors)
+        test_hist = np.histogram(test_posteriors, bins=edges)[0] / n
+
+        if self.solver == 'exact':
+            remain_hist = _gsls_remain_exact(val_hist, test_hist)
+        else:
+            remain_hist = _gsls_remain_slsqp(val_hist, test_hist, random_state=self.random_state)
+        loss_weight = _gsls_complement_weight(val_hist, remain_hist)
+        gain_weight = _gsls_complement_weight(test_hist, remain_hist)
+        # the weights are discretised to the sample size, as in the original implementation
+        loss_weight, gain_weight = round(loss_weight * n) / n, round(gain_weight * n) / n
+
+        pmf = _gsls_count_pmf(test_posteriors, loss_weight, gain_weight)
+        mean = np.sum(pmf * np.arange(n + 1)) / n
+        low, high = _equal_tailed_interval(pmf, confidence_level)
+        return mean, low / n, high / n
+
+    def aggregate_conf(self, classif_predictions, confidence_level=None):
+        if confidence_level is None:
+            confidence_level = self.confidence_level
+        classif_predictions = np.asarray(classif_predictions, dtype=float)
+        n_classes = classif_predictions.shape[1]
+        means, lows, highs = np.zeros(n_classes), np.zeros(n_classes), np.zeros(n_classes)
+        for c in ([1] if n_classes == 2 else range(n_classes)):
+            means[c], lows[c], highs[c] = self._quantify_class(
+                self.val_posteriors_[:, c], classif_predictions[:, c], confidence_level
+            )
+        if n_classes == 2:
+            means[0], lows[0], highs[0] = 1 - means[1], 1 - highs[1], 1 - lows[1]
+            point_estimate = means
+        else:
+            point_estimate = F.normalize_prevalence(means)
+        region = ConfidenceIntervals.from_bounds(point_estimate, lows, highs, confidence_level=confidence_level)
+        return point_estimate, region
+
+    def aggregate(self, classif_predictions):
+        point_estimate, _ = self.aggregate_conf(classif_predictions)
+        return point_estimate
 
     def predict_conf(self, instances, confidence_level=None) -> (np.ndarray, ConfidenceRegionABC):
         predictions = self.classify(instances)

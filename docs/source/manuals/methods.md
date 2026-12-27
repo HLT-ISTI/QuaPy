@@ -1017,7 +1017,7 @@ training samples, via the `fit_from_samples` method; see the API documentation f
 
 ## Quantifiers with Uncertainty Quantification
 
-_(New in v0.2.0!)_ Some quantification methods go beyond providing a single point estimate of class prevalence values and also produce confidence regions, which characterize the uncertainty around the point estimate. In QuaPy, two such families are currently implemented: bootstrap methods and Bayesian methods.
+_(New in v0.2.0!)_ Some quantification methods go beyond providing a single point estimate of class prevalence values and also produce confidence regions, which characterize the uncertainty around the point estimate. In QuaPy, two such families are currently implemented, bootstrap methods and Bayesian methods, along with the Gain-Some-Lose-Some (GSLS) method, which derives its intervals analytically.
 
 Confidence regions are constructed around a point estimate, which is typically computed as the mean value of a set of samples.
 
@@ -1203,3 +1203,33 @@ model.fit(*train.Xy)
 estim_prevalence, conf_region = model.predict_conf(test.X)
 ```
 
+### Gain-Some-Lose-Some (GSLS)
+
+`GSLS` was proposed by Denham, Lai, Sinha, and Naeem in
+_Gain-Some-Lose-Some: Reliable Quantification Under General Dataset Shift_ (IEEE ICDM 2021), and further analysed in
+[_Dynamic Quantification With Constrained Error Under Unknown General Dataset Shift_ (IEEE TKDE 2024)](https://doi.org/10.1109/TKDE.2023.3349286).
+It produces class-wise prediction intervals meant to remain reliable under general dataset shift, and not only
+under prior probability shift. For each class, the histograms of posterior probabilities in the validation data and
+in the test sample are modelled as mixtures sharing a common "remain" component, the former with a "loss" component
+and the latter with a "gain" component, with the smallest possible loss and gain weights. The interval accounts for
+an unknown number of positives being lost and gained on top of a PCC-like estimate, and the point estimate is the
+mean of the resulting distribution.
+
+QuaPy's implementation is not a wrapper of the authors' code. It finds the loss and gain weights exactly
+(`solver='exact'`, the default), whereas the original implementation relies on a numerical optimizer that often
+returns sub-optimal (i.e., larger) weights, and thus wider intervals; `solver='slsqp'` replicates the latter for
+reproducibility purposes.
+Note that the intervals are computed independently for each class, so the joint coverage (as measured by
+`coverage`) may be well below the nominal confidence level when there are many classes.
+
+```python
+import quapy as qp
+from quapy.method.confidence import GSLS
+from sklearn.linear_model import LogisticRegression
+
+train, test = qp.datasets.fetch_UCIBinaryDataset('haberman').train_test
+
+model = GSLS(LogisticRegression(), confidence_level=0.95)
+model.fit(*train.Xy)
+estim_prevalence, conf_region = model.predict_conf(test.X)
+```

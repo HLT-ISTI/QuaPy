@@ -3,6 +3,15 @@ Change Log 0.2.6
 
 - (in development)
 
+- Added GSLS (Gain-Some-Lose-Some; Denham et al., ICDM 2021) in quapy.method.confidence, which returns class-wise
+  prediction intervals meant to be reliable under general dataset shift. It is a re-implementation, not a wrapper:
+  the authors' code (github.com/ben-denham/gsls) is research code pinned to 2021-era dependencies (and a commercial
+  solver), and carries no license. The loss/gain weights are now found exactly (they reduce to a 1-D maximization
+  solved at its breakpoints) instead of via SLSQP with random restarts, which we found to often return sub-optimal
+  (larger) weights, hence wider intervals; the exact solver is deterministic and ~10^3 times faster. solver='slsqp'
+  reproduces the original behaviour.
+- Added ConfidenceIntervals.from_bounds, for building intervals from explicit bounds instead of samples.
+
 Change Log 0.2.5
 -----------------
 
