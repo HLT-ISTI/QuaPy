@@ -1308,13 +1308,11 @@ class EMQ(AggregativeSoftQuantifier):
         return classif_predictions
 
     def _fit_calibration(self, calibrator, P, y):
-        n_classes = len(self.classes_)
-
-        if not np.issubdtype(y.dtype, np.number):
-            y = np.searchsorted(self.classes_, y)
+        # one-hot targets in the order of the columns of P (labels need not be 0..n-1)
+        one_hot_labels = (np.asarray(y)[:, None] == self.classes_).astype(float)
 
         try:
-            self.calibration_function = calibrator(P, np.eye(n_classes)[y], posterior_supplied=True)
+            self.calibration_function = calibrator(P, one_hot_labels, posterior_supplied=True)
         except Exception as e:
             if self.on_calib_error == 'raise':
                 raise RuntimeError(f'calibration {self.calib} failed at fit time: {e}')

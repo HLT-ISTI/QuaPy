@@ -8,7 +8,7 @@ from sklearn.linear_model import LogisticRegression
 
 from quapy.method import AGGREGATIVE_METHODS, BINARY_METHODS, NON_AGGREGATIVE_METHODS
 from quapy.method.non_aggregative import DFMrff, DMx, EDx, HDx
-from quapy.method.aggregative import ACC, BBSEhard, BBSEsoft, DMy, EDy, KDEyCS, LEIP, RLLS
+from quapy.method.aggregative import ACC, BBSEhard, BBSEsoft, DMy, EDy, EMQ, KDEyCS, LEIP, RLLS
 from quapy.method.meta import Ensemble
 from quapy.functional import check_prevalence_vector
 from quapy.tests._synthetic import make_dataset
@@ -294,6 +294,21 @@ class TestMethods(unittest.TestCase):
         estim_prevalences = q.predict(dataset.test.X)
         self.assertTrue(check_prevalence_vector(estim_prevalences))
         self.assertEqual(len(estim_prevalences), len(np.unique(y_train)))
+
+    def test_emq_calibration_noncanonical_labels(self):
+        # relabeling the classes (keeping their order) must not change the calibrated estimate
+        try:
+            import abstention
+        except ImportError:
+            self.skipTest('abstention not installed')
+        dataset = TestMethods.tiny_dataset_multiclass
+        estims = []
+        for label_names in [np.arange(3), np.asarray([-1, 0, 1]), np.asarray([1, 4, 7])]:
+            q = EMQ(LogisticRegression(max_iter=2000), calib='bcts', val_split=3, on_calib_error='raise')
+            q.fit(dataset.training.X, label_names[dataset.training.y])
+            estims.append(q.predict(dataset.test.X))
+        for estim in estims[1:]:
+            np.testing.assert_allclose(estim, estims[0])
 
 
     def test_historical_distribution_matching_presets(self):
