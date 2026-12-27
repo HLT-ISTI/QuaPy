@@ -11,6 +11,7 @@ Change Log 0.2.6
   (larger) weights, hence wider intervals; the exact solver is deterministic and ~10^3 times faster. solver='slsqp'
   reproduces the original behaviour.
 - Added ConfidenceIntervals.from_bounds, for building intervals from explicit bounds instead of samples.
+- Fixed UPP crashing with repeats=1 (uniform_simplex_sampling returns a flat vector when size=1).
 
 Change Log 0.2.5
 -----------------

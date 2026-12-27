@@ -409,7 +409,8 @@ class UPP(OnLabelledCollectionProtocol):
         :return: a list of indexes that realize the UPP sampling
         """
         indexes = []
-        for prevs in F.uniform_simplex_sampling(n_classes=self.data.n_classes, size=self.repeats):
+        prevs_grid = F.uniform_simplex_sampling(n_classes=self.data.n_classes, size=self.repeats)
+        for prevs in prevs_grid.reshape(self.repeats, -1):  # size=1 returns a flat vector
             index = self.data.sampling_index(self.sample_size, *prevs)
             indexes.append(index)
         return indexes

@@ -139,6 +139,12 @@ class TestProtocols(unittest.TestCase):
 
         self.assertNotEqual(samples1, samples2)
 
+    def test_kraemer_single_repeat(self):
+        data = mock_labelled_collection()
+        samples = list(UPP(data, sample_size=5, repeats=1)())
+        self.assertEqual(len(samples), 1)
+        self.assertEqual(len(samples[0][0]), 5)
+
     def test_dirichlet_replicate(self):
         data = mock_labelled_collection()
         p = DirichletProtocol(data, alpha=[1, 2, 3, 4], sample_size=5, repeats=10, random_state=42)
